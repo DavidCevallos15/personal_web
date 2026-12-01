@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "aphoristic-cadence",
+        "value": "*",
+        "files": [
+          "frontend/public/circulo/descargar/index.html"
+        ],
+        "createdAt": "2026-12-01T13:15:46.971Z",
+        "reason": "Claude: son instrucciones imperativas de instalación y seguridad (No lo abras desde el ZIP, No envíes capturas con datos de otras personas), no cadencia de marketing"
+      }
+    ]
+  }
+}
