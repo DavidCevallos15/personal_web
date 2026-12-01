@@ -1,5 +1,47 @@
 [
   {
+    "id": "yt-crucidrive",
+    "publishAt": "2026-12-03",
+    "title": "Creé un Uber de tricimotos para Crucita | CruciDrive (demo real)",
+    "link": "https://www.youtube.com/watch?v=W8HJ_QrxU0I",
+    "text": "Creé CruciDrive, una app para pedir tricimotos y enviar encomiendas en Crucita, Manabí. En el video te muestro la demo real.\n\n#DesarrolloDeApps #ReactNative #Supabase #Manabí"
+  },
+  {
+    "id": "yt-hospital",
+    "publishAt": "2026-12-04",
+    "title": "Desarrollé la web de un hospital en mi pasantía: demo y arquitectura",
+    "link": "https://www.youtube.com/watch?v=6YgEWVBRbV8",
+    "text": "En mi pasantía desarrollé la web de un hospital. En el video te muestro la demo y explico la arquitectura.\n\n#DesarrolloWeb #FullStack #ArquitecturaDeSoftware"
+  },
+  {
+    "id": "yt-circulo",
+    "publishAt": "2026-12-05",
+    "title": "Hice una app para dejar de seguir cuentas en masa (Instagram, TikTok, Facebook)",
+    "link": "https://www.youtube.com/watch?v=eq55KiQmleI",
+    "text": "Hice Círculo, una app para dejar de seguir cuentas en masa en Instagram, TikTok y Facebook, sin entregar tu contraseña.\n\nEs gratis para Windows: https://www.davidcevallos.me/circulo/\n\n#DesarrolloDeSoftware #Ciberseguridad #RedesSociales"
+  },
+  {
+    "id": "yt-launcher-tv",
+    "publishAt": "2026-12-06",
+    "title": "Me hice mi propio launcher para Android TV (y es open source)",
+    "link": "https://www.youtube.com/watch?v=1orT66wpk2Q",
+    "text": "Me hice mi propio launcher para Android TV, y es open source.\n\nInstálalo gratis: https://www.davidcevallos.me/david-launcher-tv/\n\n#AndroidTV #OpenSource #Kotlin"
+  },
+  {
+    "id": "yt-cuntur",
+    "publishAt": "2026-12-07",
+    "title": "Cuntur, el juego que hice en honor a Ecuador",
+    "link": "https://www.youtube.com/watch?v=xCtQgaEwlVc",
+    "text": "Cuntur es el juego que hice en honor a Ecuador.\n\nJuégalo aquí: https://cuntur-ruta-de-los-5-sabores.vercel.app/\n\n#GameDev #Ecuador #PixelArt"
+  },
+  {
+    "id": "yt-jovenes-en-accion",
+    "publishAt": "2026-12-08",
+    "title": "Me aceptaron en Jóvenes en Acción y convertí mi Excel en una app con IA",
+    "link": "https://www.youtube.com/watch?v=ttvUUFBJrnA",
+    "text": "Me aceptaron en Jóvenes en Acción y convertí mi Excel en una app con IA. En el video te cuento cómo lo hice.\n\n#InteligenciaArtificial #DesarrolloWeb #Emprendimiento"
+  },
+  {
     "id": "que-es-manabit",
     "publishAt": "2026-12-09",
     "title": "¿Qué es Manabit Sistemas?",
@@ -7,10 +49,66 @@
     "text": "¿Qué es Manabit Sistemas? Te lo cuento en menos de un minuto.\n\nEs mi estudio de software en Portoviejo y Manta. Ayudo a negocios de Manabí a que los encuentren y les escriban: ficha de Google Maps con WhatsApp, páginas web, sistemas a la medida y Office listo para trabajar.\n\nPrecios claros y atención directa conmigo, sin intermediarios.\n\nMira los planes: https://manabitsistemas.vercel.app\n\n#Manabí #Portoviejo #Manta #DesarrolloWeb #Emprendimiento"
   },
   {
+    "id": "yt-webs-arqui-barberia",
+    "publishAt": "2026-12-10",
+    "title": "Diseñé estas 2 webs: arquitectura y barbería | ¿Cuál eliges?",
+    "link": "https://www.youtube.com/watch?v=RHTcR1FGJ0w",
+    "text": "Diseñé estas 2 webs: una para un estudio de arquitectura y otra para una barbería. ¿Cuál eliges? Te leo en los comentarios.\n\n#DiseñoWeb #DesarrolloWeb #UI"
+  },
+  {
+    "id": "yt-ingeniero-ti",
+    "publishAt": "2026-12-11",
+    "title": "¿Qué hace un ingeniero en TI? Roles y evolución",
+    "link": "https://www.youtube.com/shorts/mJNRqP8SEoE",
+    "text": "¿Qué hace un ingeniero en TI? Sus roles y cómo evoluciona la profesión, en menos de un minuto.\n\n#IngenieríaTI #Tecnología"
+  },
+  {
+    "id": "yt-wifi",
+    "publishAt": "2026-12-12",
+    "title": "Cómo acelerar tu Wi‑Fi en 4 pasos fáciles",
+    "link": "https://www.youtube.com/shorts/fPaAyoUnIN8",
+    "text": "Cómo acelerar tu Wi‑Fi en 4 pasos fáciles.\n\n#Redes #Tecnología"
+  },
+  {
+    "id": "yt-red-domestica",
+    "publishAt": "2026-12-13",
+    "title": "Cómo configurar y asegurar la red doméstica paso a paso",
+    "link": "https://www.youtube.com/shorts/YPHconYLDUc",
+    "text": "Cómo configurar y asegurar tu red doméstica, paso a paso.\n\n#Ciberseguridad #Redes"
+  },
+  {
+    "id": "yt-mac-ip-nat",
+    "publishAt": "2026-12-14",
+    "title": "La cédula de tu celular: MAC, IP, NAT y puertos explicados",
+    "link": "https://www.youtube.com/shorts/DsRClyqmV48",
+    "text": "La cédula de tu celular: qué son la MAC, la IP, el NAT y los puertos.\n\n#Redes #Tecnología"
+  },
+  {
+    "id": "yt-cable-submarino",
+    "publishAt": "2026-12-15",
+    "title": "De la antena al cable submarino: cómo viaja tu mensaje",
+    "link": "https://www.youtube.com/shorts/HGg37GUrgEM",
+    "text": "De la antena al cable submarino: así viaja tu mensaje.\n\n#Redes #Internet"
+  },
+  {
     "id": "ia-para-todos",
     "publishAt": "2026-12-16",
     "title": "IA para todos: haz tus deberes más rápido",
     "video": "https://github.com/DavidCevallos15/personal_web/releases/download/linkedin-media/ia-para-todos-manabit.mp4",
     "text": "¿Tienes deberes, informes o exposiciones? La IA te ahorra horas si sabes usarla.\n\nEstoy dando la clase en vivo IA para todos: 2 horas, desde cero, con la cuenta de Google de tu instituto y Gemini Notebook (antes NotebookLM).\n\nAprendes a resumir tus PDF, armar informes con fuentes, sacar referencias APA, crear diapositivas, infografías y preguntas de repaso.\n\nGrupos de 5 a 15 personas, desde $5 por persona.\n\nInfo y cupos: https://manabitsistemas.vercel.app/clases\n\n#InteligenciaArtificial #NotebookLM #Estudiantes #Manabí"
+  },
+  {
+    "id": "yt-google-com",
+    "publishAt": "2026-12-17",
+    "title": "¿Qué ocurre tras escribir google.com? DNS, enrutamiento, TCP y HTTPS",
+    "link": "https://www.youtube.com/shorts/W_Dn0leTitw",
+    "text": "¿Qué ocurre tras escribir google.com? DNS, enrutamiento, TCP y HTTPS explicados.\n\n#Redes #Internet #Ciberseguridad"
+  },
+  {
+    "id": "yt-inforario",
+    "publishAt": "2026-12-18",
+    "title": "¿Eres de la UTM y tu horario del SGU parece un rompecabezas?",
+    "link": "https://www.youtube.com/shorts/wkxtXxLZXGA",
+    "text": "¿Eres de la UTM y tu horario del SGU parece un rompecabezas? Inforario lo convierte en un calendario.\n\nPruébalo: https://inforario-ia-null.vercel.app/\n\n#UTM #Estudiantes #Manabí"
   }
 ]

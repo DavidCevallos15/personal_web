@@ -50,4 +50,20 @@ Repite los pasos 4 y 5. Pon un recordatorio en tu calendario 55 días después d
 
 3. Commit a `main` antes de esa fecha. `npm test` valida la cola (fecha, texto y URL).
 
+## Compartir un video que ya está en YouTube
+
+En vez de `video`, usa `link`. Sale como enlace con la miniatura del video (no hace falta subir nada):
+
+```json
+{
+  "id": "yt-mi-video",
+  "publishAt": "2026-12-20",
+  "title": "Título del video",
+  "link": "https://www.youtube.com/watch?v=ID_DEL_VIDEO",
+  "text": "Texto de la publicación.\n\n#Hashtag"
+}
+```
+
+Para un enlace que no es de YouTube, agrega `"thumb"` con la URL https de una imagen.
+
 Reglas: una entrada por fecha (la cola publica todo lo de ese día), máximo 3000 caracteres y sin rayas largas (—). Si una fecha ya pasó sin publicarse, cámbiala a una futura.

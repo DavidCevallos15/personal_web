@@ -55,6 +55,14 @@ export function validateQueueItem(item) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(item.publishAt ?? '')) errors.push('publishAt debe ser AAAA-MM-DD');
   if (!item.text || item.text.length > 3000) errors.push('text vacío o de más de 3000 caracteres');
   if (item.video && !/^https:\/\//.test(item.video)) errors.push('video debe ser una URL https');
-  if (item.video && !item.title) errors.push('un video necesita title');
+  if (item.link && !/^https:\/\//.test(item.link)) errors.push('link debe ser una URL https');
+  if (item.video && item.link) errors.push('usa video o link, no ambos');
+  if ((item.video || item.link) && !item.title) errors.push('un video o enlace necesita title');
+  if (item.link && !item.thumb && !youtubeId(item.link)) errors.push('un link que no es de YouTube necesita thumb');
   return errors;
+}
+
+/** ID de un enlace de YouTube (watch, youtu.be o shorts); null si no lo es. */
+export function youtubeId(url) {
+  return /(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(url ?? '')?.[1] ?? null;
 }
