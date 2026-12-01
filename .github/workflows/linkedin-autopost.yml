@@ -1,0 +1,40 @@
+name: LinkedIn autopost
+
+# Cada día a las 09:00 de Ecuador publica en LinkedIn los videos que subiste ayer a YouTube
+# y lo que esté programado para hoy en frontend/automation/linkedin-queue.json.
+# Requiere el secret LINKEDIN_ACCESS_TOKEN (dura 60 días). Guía: frontend/automation/README.md
+on:
+  schedule:
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Solo mostrar lo que publicaría (no publica)'
+        type: boolean
+        default: true
+      today:
+        description: 'Fecha a simular, AAAA-MM-DD en hora de Ecuador (vacío = hoy)'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linkedin-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publicar en LinkedIn
+        run: node frontend/scripts/linkedin-autopost.mjs
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          TODAY: ${{ inputs.today }}
