@@ -14,7 +14,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseYouTubeFeed } from './lib/youtube.mjs';
-import { ecDate, queueDue, toLittleText, validateQueueItem, youtubeCommentary, youtubeDue } from './lib/linkedin.mjs';
+import { ecDate, queueDue, toLittleText, validateQueueItem, youtubeCommentary, youtubeDue, youtubeId } from './lib/linkedin.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUEUE = path.join(ROOT, 'automation', 'linkedin-queue.json');
@@ -140,7 +140,7 @@ if (ytDue.length + qDue.length === 0) process.exit(0);
 
 if (DRY) {
   for (const v of ytDue) console.log(`\n[YouTube] https://youtu.be/${v.id}\n${youtubeCommentary(v)}`);
-  for (const q of qDue) console.log(`\n[Cola: ${q.id}] ${q.video ?? '(solo texto)'}\n${q.text}`);
+  for (const q of qDue) console.log(`\n[Cola: ${q.id}] ${q.video ?? q.link ?? '(solo texto)'}\n${q.text}`);
   process.exit(0);
 }
 
@@ -162,7 +162,14 @@ for (const v of ytDue) {
 
 for (const q of qDue) {
   try {
-    const content = q.video ? { media: { title: q.title, id: await uploadVideo(author, await download(q.video)) } } : undefined;
+    let content;
+    if (q.video) {
+      content = { media: { title: q.title, id: await uploadVideo(author, await download(q.video)) } };
+    } else if (q.link) {
+      const thumbUrl = q.thumb ?? `https://i.ytimg.com/vi/${youtubeId(q.link)}/hqdefault.jpg`;
+      const thumbnail = await uploadImage(author, await download(thumbUrl));
+      content = { article: { source: q.link, title: q.title, thumbnail } };
+    }
     const id = await createPost(author, q.text, content);
     console.log(`✓ Cola ${q.id} publicada (${id})`);
   } catch (err) {

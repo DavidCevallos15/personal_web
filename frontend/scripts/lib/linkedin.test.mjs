@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { addDays, ecDate, queueDue, toLittleText, validateQueueItem, youtubeCommentary, youtubeDue } from './linkedin.mjs';
+import { addDays, ecDate, queueDue, toLittleText, validateQueueItem, youtubeCommentary, youtubeDue, youtubeId } from './linkedin.mjs';
 
 describe('fechas en hora de Ecuador', () => {
   it('ecDate resta 5 horas a UTC', () => {
@@ -40,6 +40,21 @@ describe('little text de LinkedIn', () => {
   it('escapa reservados y convierte hashtags', () => {
     expect(toLittleText('Gemini (antes NotebookLM) #Manabí')).toBe('Gemini \\(antes NotebookLM\\) {hashtag|\\#|Manabí}');
     expect(toLittleText('a_b @c')).toBe('a\\_b \\@c');
+  });
+});
+
+describe('entradas con enlace', () => {
+  it('youtubeId reconoce watch, shorts y youtu.be', () => {
+    expect(youtubeId('https://www.youtube.com/watch?v=W8HJ_QrxU0I')).toBe('W8HJ_QrxU0I');
+    expect(youtubeId('https://www.youtube.com/shorts/mJNRqP8SEoE')).toBe('mJNRqP8SEoE');
+    expect(youtubeId('https://youtu.be/Bxo4Vg8SQes')).toBe('Bxo4Vg8SQes');
+    expect(youtubeId('https://example.com/x')).toBeNull();
+  });
+  it('valida link: https, con title, sin video a la vez y con thumb si no es YouTube', () => {
+    const base = { id: 'a', publishAt: '2026-12-03', text: 'hola' };
+    expect(validateQueueItem({ ...base, link: 'https://www.youtube.com/watch?v=W8HJ_QrxU0I', title: 't' })).toEqual([]);
+    expect(validateQueueItem({ ...base, link: 'https://example.com/x', title: 't' })).toContain('un link que no es de YouTube necesita thumb');
+    expect(validateQueueItem({ ...base, link: 'https://youtu.be/Bxo4Vg8SQes', video: 'https://x/v.mp4', title: 't' })).toContain('usa video o link, no ambos');
   });
 });
 
