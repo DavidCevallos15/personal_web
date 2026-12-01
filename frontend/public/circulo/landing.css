@@ -215,14 +215,6 @@ code {
   }
 }
 
-.eyebrow {
-  font: 600 12.5px/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--emerald);
-  margin-bottom: 14px;
-}
-
 h1 {
   font-family: 'Anton', Impact, sans-serif;
   font-weight: 400;
@@ -808,9 +800,9 @@ h2 {
 .callout {
   margin-top: 18px;
   padding: 16px 18px;
-  border-left: 4px solid var(--gold);
-  border-radius: 0 14px 14px 0;
-  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 7%, var(--surface));
   color: var(--muted);
   font-size: 15.5px;
 }
@@ -820,7 +812,8 @@ h2 {
 }
 
 .callout.warn {
-  border-left-color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--line));
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
 }
 
 .reco-list {
