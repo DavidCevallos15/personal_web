@@ -7,77 +7,77 @@
   },
   "videos": [
     {
+      "id": "CM-AgkVT3kw",
+      "title": "Cómo proteger tus cuentas con claves únicas, gestor y passkeys #shorts",
+      "published": "2026-12-01T12:00:05+00:00",
+      "thumb": "https://i.ytimg.com/vi/CM-AgkVT3kw/hqdefault.jpg",
+      "isShort": true,
+      "views": 1
+    },
+    {
+      "id": "W_Dn0leTitw",
+      "title": "¿Qué ocurre tras escribir google.com? DNS, enrutamiento, TCP y HTTPS explicados #shorts",
+      "published": "2026-11-30T12:00:10+00:00",
+      "thumb": "https://i.ytimg.com/vi/W_Dn0leTitw/hqdefault.jpg",
+      "isShort": true,
+      "views": 4
+    },
+    {
+      "id": "HGg37GUrgEM",
+      "title": "De la antena al cable submarino: cómo viaja tu mensaje #shorts",
+      "published": "2026-11-29T12:00:05+00:00",
+      "thumb": "https://i.ytimg.com/vi/HGg37GUrgEM/hqdefault.jpg",
+      "isShort": true,
+      "views": 76
+    },
+    {
+      "id": "DsRClyqmV48",
+      "title": "La cédula de tu celular: MAC, IP, NAT y puertos explicados #shorts",
+      "published": "2026-11-28T12:00:10+00:00",
+      "thumb": "https://i.ytimg.com/vi/DsRClyqmV48/hqdefault.jpg",
+      "isShort": true,
+      "views": 28
+    },
+    {
+      "id": "YPHconYLDUc",
+      "title": "Cómo configurar y asegurar la red doméstica paso a paso #shorts",
+      "published": "2026-11-27T12:00:05+00:00",
+      "thumb": "https://i.ytimg.com/vi/YPHconYLDUc/hqdefault.jpg",
+      "isShort": true,
+      "views": 52
+    },
+    {
+      "id": "fPaAyoUnIN8",
+      "title": "Cómo acelerar tu Wi‑Fi en 4 pasos fáciles #shorts",
+      "published": "2026-11-26T12:00:32+00:00",
+      "thumb": "https://i.ytimg.com/vi/fPaAyoUnIN8/hqdefault.jpg",
+      "isShort": true,
+      "views": 46
+    },
+    {
+      "id": "mJNRqP8SEoE",
+      "title": "¿Qué hace un ingeniero en TI? Roles y evolución #shorts",
+      "published": "2026-11-25T14:45:35+00:00",
+      "thumb": "https://i.ytimg.com/vi/mJNRqP8SEoE/hqdefault.jpg",
+      "isShort": true,
+      "views": 120
+    },
+    {
+      "id": "eq55KiQmleI",
+      "title": "Hice una app para dejar de seguir cuentas en masa (Instagram, TikTok, Facebook)",
+      "published": "2026-11-24T01:56:29+00:00",
+      "thumb": "https://i.ytimg.com/vi/eq55KiQmleI/hqdefault.jpg",
+      "isShort": false,
+      "views": 12
+    },
+    {
       "id": "1orT66wpk2Q",
       "title": "Me hice mi propio launcher para Android TV (y es open source)",
       "published": "2026-11-04T04:53:43+00:00",
       "thumb": "https://i.ytimg.com/vi/1orT66wpk2Q/hqdefault.jpg",
       "isShort": false,
-      "views": 31
-    },
-    {
-      "id": "6YgEWVBRbV8",
-      "title": "Desarrollé la web de un hospital en mi pasantía: demo y arquitectura",
-      "published": "2026-10-27T03:53:03+00:00",
-      "thumb": "https://i.ytimg.com/vi/6YgEWVBRbV8/hqdefault.jpg",
-      "isShort": false,
-      "views": 12
-    },
-    {
-      "id": "W8HJ_QrxU0I",
-      "title": "Creé un Uber de tricimotos para Crucita 🛺 | CruciDrive (demo real)",
-      "published": "2026-10-27T03:47:33+00:00",
-      "thumb": "https://i.ytimg.com/vi/W8HJ_QrxU0I/hqdefault.jpg",
-      "isShort": false,
-      "views": 23
-    },
-    {
-      "id": "xCtQgaEwlVc",
-      "title": "Cuntur, el juego que hice en honor a Ecuador",
-      "published": "2026-10-25T04:53:55+00:00",
-      "thumb": "https://i.ytimg.com/vi/xCtQgaEwlVc/hqdefault.jpg",
-      "isShort": false,
-      "views": 4
-    },
-    {
-      "id": "ttvUUFBJrnA",
-      "title": "Me aceptaron en Jóvenes en Acción y convertí mi Excel en una app con IA",
-      "published": "2026-10-25T04:49:23+00:00",
-      "thumb": "https://i.ytimg.com/vi/ttvUUFBJrnA/hqdefault.jpg",
-      "isShort": false,
-      "views": 15
-    },
-    {
-      "id": "RHTcR1FGJ0w",
-      "title": "Diseñé estas 2 webs: arquitectura y barbería | ¿Cuál eliges?",
-      "published": "2026-10-14T04:14:48+00:00",
-      "thumb": "https://i.ytimg.com/vi/RHTcR1FGJ0w/hqdefault.jpg",
-      "isShort": false,
-      "views": 9
-    },
-    {
-      "id": "wkxtXxLZXGA",
-      "title": "¿Eres de la UTM y tu horario del SGU parece un rompecabezas? https://inforario-ia-null.vercel.app/",
-      "published": "2026-10-10T15:02:29+00:00",
-      "thumb": "https://i.ytimg.com/vi/wkxtXxLZXGA/hqdefault.jpg",
-      "isShort": true,
-      "views": 93
-    },
-    {
-      "id": "K9qmbluj9_k",
-      "title": "Construí una máquina del tiempo espacial con Claude Code",
-      "published": "2026-10-07T05:40:25+00:00",
-      "thumb": "https://i.ytimg.com/vi/K9qmbluj9_k/hqdefault.jpg",
-      "isShort": false,
-      "views": 87
-    },
-    {
-      "id": "ctW_s74vTnQ",
-      "title": "Control de gastos en Google Sheets con dashboard automático",
-      "published": "2026-10-06T02:34:02+00:00",
-      "thumb": "https://i.ytimg.com/vi/ctW_s74vTnQ/hqdefault.jpg",
-      "isShort": false,
-      "views": 59
+      "views": 170
     }
   ],
-  "updatedAt": "2026-11-06T17:17:19.411Z"
+  "updatedAt": "2026-12-01T13:05:35.462Z"
 }

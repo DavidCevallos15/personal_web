@@ -11,7 +11,7 @@ export const profile = {
   bio: 'Construyo sitios y sistemas web para profesionales, negocios e instituciones de salud: desde la interfaz que ve una persona hasta la API y el panel que usa su equipo.',
   focus: ['Interfaces claras', 'Arquitectura mantenible', 'Seguridad desde el diseño'],
   /** Fila superior del póster (como el "cast" de una película). */
-  credits: ['Full-Stack Dev', 'Ingeniería TI · UTM', 'Freelance', 'Creador en YouTube'],
+  credits: ['Full-Stack Dev', 'Ing. en TI · UTM', 'Fundador · Manabit', 'Creador en YouTube'],
   chips: ['React', 'Node.js', 'PostgreSQL'],
   location: 'Manabí, Ecuador',
   timezone: 'UTC-5',
