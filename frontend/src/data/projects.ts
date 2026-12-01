@@ -31,6 +31,30 @@ export const categoryLabels: Record<ProjectCategory | 'all', string> = {
 
 export const projects: Project[] = [
   {
+    id: 'manabit',
+    title: 'Manabit Sistemas',
+    summary: 'Mi estudio de software en Portoviejo y Manta: fichas de Google Maps con WhatsApp, páginas web, sistemas a la medida y Office para negocios de Manabí, con precios claros y atención directa.',
+    category: 'web',
+    context: 'Mi estudio · Portoviejo y Manta',
+    tags: ['Next.js', 'React', 'TypeScript', 'SEO local'],
+    image: 'manabit',
+    demoUrl: 'https://manabitsistemas.vercel.app/',
+    demoLabel: 'Ver Manabit',
+    status: 'en producción',
+    featured: true,
+  },
+  {
+    id: 'crucidrive',
+    title: 'CruciDrive',
+    summary: 'App para pedir tricimotos y enviar encomiendas en Crucita, Manabí. La lidero de punta a punta: app móvil, base de datos y backend.',
+    category: 'producto',
+    context: 'App móvil · Crucita',
+    tags: ['Expo', 'React Native', 'Supabase', 'Node.js'],
+    image: 'crucidrive-icon',
+    status: 'en desarrollo',
+    featured: true,
+  },
+  {
     id: 'restore',
     title: 'Restore Chiropractic',
     summary: 'Web bilingüe para un consultorio quiropráctico: servicios, perfil profesional, FAQ y acceso al sistema de citas.',

@@ -1732,6 +1732,20 @@
         }
       }
     },
+    "manabit": {
+      "name": "manabit",
+      "original": {
+        "w": 1440,
+        "h": 810
+      },
+      "variants": {
+        "card": {
+          "src": "/media/projects/manabit-card.webp",
+          "w": 960,
+          "h": 540
+        }
+      }
+    },
     "of-essence": {
       "name": "of-essence",
       "original": {
