@@ -7,12 +7,52 @@
   },
   "videos": [
     {
+      "id": "dfQo2-cK8CQ",
+      "title": "Mismo plan, otra señal: por qué el Wi-Fi falla en el cuarto #shorts",
+      "published": "2026-12-06T12:00:26+00:00",
+      "thumb": "https://i.ytimg.com/vi/dfQo2-cK8CQ/hqdefault.jpg",
+      "isShort": true,
+      "views": 583
+    },
+    {
+      "id": "7k5jLD0vXG8",
+      "title": "Publicar tu sitio web: de la laptop a la CDN #shorts",
+      "published": "2026-12-05T12:00:40+00:00",
+      "thumb": "https://i.ytimg.com/vi/7k5jLD0vXG8/hqdefault.jpg",
+      "isShort": true,
+      "views": 112
+    },
+    {
+      "id": "C3UIk874duw",
+      "title": "Regla 3-2-1: Protege tus fotos con copias seguras #shorts",
+      "published": "2026-12-04T12:00:32+00:00",
+      "thumb": "https://i.ytimg.com/vi/C3UIk874duw/hqdefault.jpg",
+      "isShort": true,
+      "views": 116
+    },
+    {
+      "id": "K7nCu8vTV_U",
+      "title": "Cómo funciona un foco inteligente: wifi, nube y control local #shorts",
+      "published": "2026-12-03T12:00:00+00:00",
+      "thumb": "https://i.ytimg.com/vi/K7nCu8vTV_U/hqdefault.jpg",
+      "isShort": true,
+      "views": 74
+    },
+    {
+      "id": "HN9LAh00w4g",
+      "title": "Cómo acelerar tu Wi‑Fi en 4 pasos fáciles #shorts",
+      "published": "2026-12-02T12:00:18+00:00",
+      "thumb": "https://i.ytimg.com/vi/HN9LAh00w4g/hqdefault.jpg",
+      "isShort": true,
+      "views": 16
+    },
+    {
       "id": "CM-AgkVT3kw",
       "title": "Cómo proteger tus cuentas con claves únicas, gestor y passkeys #shorts",
       "published": "2026-12-01T12:00:05+00:00",
       "thumb": "https://i.ytimg.com/vi/CM-AgkVT3kw/hqdefault.jpg",
       "isShort": true,
-      "views": 1
+      "views": 2
     },
     {
       "id": "W_Dn0leTitw",
@@ -20,7 +60,7 @@
       "published": "2026-11-30T12:00:10+00:00",
       "thumb": "https://i.ytimg.com/vi/W_Dn0leTitw/hqdefault.jpg",
       "isShort": true,
-      "views": 4
+      "views": 5
     },
     {
       "id": "HGg37GUrgEM",
@@ -28,7 +68,7 @@
       "published": "2026-11-29T12:00:05+00:00",
       "thumb": "https://i.ytimg.com/vi/HGg37GUrgEM/hqdefault.jpg",
       "isShort": true,
-      "views": 76
+      "views": 77
     },
     {
       "id": "DsRClyqmV48",
@@ -36,7 +76,7 @@
       "published": "2026-11-28T12:00:10+00:00",
       "thumb": "https://i.ytimg.com/vi/DsRClyqmV48/hqdefault.jpg",
       "isShort": true,
-      "views": 28
+      "views": 42
     },
     {
       "id": "YPHconYLDUc",
@@ -44,7 +84,7 @@
       "published": "2026-11-27T12:00:05+00:00",
       "thumb": "https://i.ytimg.com/vi/YPHconYLDUc/hqdefault.jpg",
       "isShort": true,
-      "views": 52
+      "views": 62
     },
     {
       "id": "fPaAyoUnIN8",
@@ -68,7 +108,7 @@
       "published": "2026-11-24T01:56:29+00:00",
       "thumb": "https://i.ytimg.com/vi/eq55KiQmleI/hqdefault.jpg",
       "isShort": false,
-      "views": 12
+      "views": 14
     },
     {
       "id": "1orT66wpk2Q",
@@ -76,8 +116,16 @@
       "published": "2026-11-04T04:53:43+00:00",
       "thumb": "https://i.ytimg.com/vi/1orT66wpk2Q/hqdefault.jpg",
       "isShort": false,
-      "views": 170
+      "views": 171
+    },
+    {
+      "id": "6YgEWVBRbV8",
+      "title": "Desarrollé la web de un hospital en mi pasantía: demo y arquitectura",
+      "published": "2026-10-27T03:53:03+00:00",
+      "thumb": "https://i.ytimg.com/vi/6YgEWVBRbV8/hqdefault.jpg",
+      "isShort": false,
+      "views": 21
     }
   ],
-  "updatedAt": "2026-12-01T13:05:35.462Z"
+  "updatedAt": "2026-12-06T21:40:11.188Z"
 }

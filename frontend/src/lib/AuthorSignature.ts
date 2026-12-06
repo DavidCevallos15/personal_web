@@ -1,6 +1,6 @@
 /**
  * @author David Cevallos
- * @project DC.dev · personal_web v4
+ * @project davidcevallos.me · Manabit
  * @integrity Propietario — Prohibida reproducción sin autorización escrita
  */
 
@@ -15,18 +15,18 @@ export function mountAuthorSignature(): void {
     warn:  'color:#FF4D6D;font-size:11px;font-weight:600;font-family:monospace',
   }
 
-  console.log('%c⚡ DC.dev', STYLES.title)
+  console.log('%c⚡ davidcevallos.me · Manabit', STYLES.title)
   console.log('%cDavid Cevallos · Desarrollador Full-Stack', STYLES.sub)
   console.log('%cIngeniería en TI (UTM) · Manabí, Ecuador', STYLES.muted)
   console.log('%c─────────────────────────────────────────────────────────', STYLES.muted)
   console.log('%c⚠ Este código es propiedad intelectual del autor.', STYLES.warn)
   console.log('%cReproducción parcial o total requiere autorización escrita.', STYLES.warn)
-  console.log('%cgithub.com/DavidCevallos15 · DC.dev', STYLES.muted)
+  console.log('%cgithub.com/DavidCevallos15 · manabitsistemas.vercel.app', STYLES.muted)
 
   // Metadata CSS invisible (Nivel 2 - inspeccionable en Computed Styles)
   const marker = document.createElement('meta')
   marker.name = 'author-signature'
-  marker.content = 'David Cevallos | DC.dev v4 | Full-Stack Developer'
+  marker.content = 'David Cevallos | davidcevallos.me | Manabit Sistemas'
   document.head.appendChild(marker)
 }
 
@@ -63,7 +63,7 @@ function triggerEasterEgg(): void {
       David Cevallos
     </p>
     <p style="font-size:14px;color:#8B8A9B;margin:0">
-      Full-Stack · DC.dev Studio · UTM
+      Full-Stack · Manabit Sistemas · UTM
     </p>
     <p style="font-size:12px;color:#2A2A38;margin-top:48px">
       ESC para cerrar

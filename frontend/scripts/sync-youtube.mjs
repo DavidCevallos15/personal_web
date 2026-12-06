@@ -16,7 +16,7 @@ import { parseYouTubeFeed, extractChannelId } from './lib/youtube.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src', 'data', 'generated', 'youtube.json');
 const HANDLE = process.env.YT_HANDLE ?? '@DavidCevaZam';
-const MAX_VIDEOS = 9;
+const MAX_VIDEOS = 15;
 
 async function get(url) {
   const res = await fetch(url, {

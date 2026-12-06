@@ -48,7 +48,7 @@ export async function submitContact(
       body: JSON.stringify({
         access_key: accessKey,
         subject: `Portafolio: mensaje de ${payload.name}`,
-        from_name: 'DC.dev Portfolio',
+        from_name: 'davidcevallos.me',
         ...payload,
       }),
     });

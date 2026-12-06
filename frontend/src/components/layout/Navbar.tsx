@@ -25,10 +25,10 @@ export function Navbar({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: 
       transition={{ duration: 0.6, ease: ease.disclosure }}
     >
       <nav aria-label="Principal" className="container-lg flex h-full items-center justify-between">
-        <a href="#hero" aria-label="DC.dev, inicio" className="font-mono text-lg font-bold tracking-tight">
-          <span className="text-accent-primary">DC</span>
+        <a href="#hero" aria-label="David Cevallos, inicio" className="font-mono text-base font-bold tracking-tight sm:text-lg">
+          <span className="text-accent-primary">davidcevallos</span>
           <span className="text-accent-electric">.</span>
-          <span className="text-text-primary">dev</span>
+          <span className="text-text-primary">me</span>
         </a>
 
         <div className="flex items-center gap-2 md:gap-6">

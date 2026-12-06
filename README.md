@@ -1,6 +1,6 @@
 # personal_web · David Cevallos
 
-Portafolio de David Cevallos, desarrollador full-stack, y de **DC.dev Studio**.
+Portafolio de David Cevallos, desarrollador full-stack y fundador de **[Manabit Sistemas](https://manabitsistemas.vercel.app/)**.
 Producción: https://www.davidcevallos.me
 
 **Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · Motion · Vitest · Playwright · Vercel
@@ -18,9 +18,9 @@ frontend/
 │   └── certs/            ← PDFs de certificados
 ├── scripts/              ← Pipelines: media, certificaciones, YouTube (+ tests)
 ├── src/
-│   ├── sections/         ← Hero, Studio, Projects, Certificates, TechStack, Game (Cuntur), ContentHub, AIGallery, Contact
+│   ├── sections/         ← Hero, Manabit, Projects, Certificates, TechStack, Game (Cuntur), ContentHub, AIGallery, Contact
 │   ├── components/       ← motion/ (Reveal, VideoBg, CatPaw), ui/, layout/, easter/
-│   ├── data/             ← profile, projects, studio, content + generated/*.json
+│   ├── data/             ← profile, projects, manabit, content + generated/*.json
 │   └── lib/              ← media (manifest tipado), motion tokens, contact (Web3Forms)
 ├── e2e/                  ← Tests Playwright
 └── vercel.json           ← CSP, cabeceras de seguridad y caché
@@ -45,7 +45,7 @@ npm run lint
 | **Certificaciones** | LinkedIn → Configuración → Privacidad de datos → *Obtener una copia de tus datos* → Certificaciones. Reemplaza `content/linkedin/Certifications.csv`. Para la imagen del certificado copia el PDF a `public/certs/diploma-<slug>.pdf` (slug = parte de la URL de Platzi después del número) y corre `npm run certs`. |
 | **YouTube** | Automático: el `prebuild` lee el RSS de `@DavidCevaZam` en cada deploy. El workflow `refresh-content.yml` redeploya cada lunes si configuras el secret `VERCEL_DEPLOY_HOOK`. |
 | **Cuntur (juego)** | `src/data/game.ts`. El juego vive en su propio repo y deploy (cuntur-ruta-de-los-5-sabores.vercel.app); si cambia la URL, actualiza también `frame-src` en `vercel.json`. |
-| **Proyectos / Studio** | `src/data/projects.ts` y `src/data/studio.ts`. Captura en `media-src/projects/<nombre>.png` y `npm run media`. |
+| **Proyectos / Manabit** | `src/data/projects.ts` y `src/data/manabit.ts`. Captura en `media-src/projects/<nombre>.png` y `npm run media`. |
 | **Galería IA / videos / hero** | Original en `media-src/…` y `npm run media` (requiere ffmpeg para videos). |
 
 ## Variables de entorno

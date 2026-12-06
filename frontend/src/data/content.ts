@@ -92,7 +92,7 @@ export interface SectionLink {
   label: string;
 }
 export const navLinks: SectionLink[] = [
-  { id: 'studio', label: 'Studio' },
+  { id: 'manabit', label: 'Manabit' },
   { id: 'works', label: 'Proyectos' },
   { id: 'game', label: 'Juego' },
   { id: 'certificates', label: 'Certificaciones' },

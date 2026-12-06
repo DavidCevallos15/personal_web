@@ -1,5 +1,5 @@
 /**
- * Puente sin estado global entre una sección (p. ej. las plantillas del Studio) y el
+ * Puente sin estado global entre una sección (p. ej. las plantillas de Manabit) y el
  * formulario de contacto: deja el mensaje escrito y lleva al usuario a #contact.
  */
 export const CONTACT_PREFILL_EVENT = 'dc:contact-prefill';

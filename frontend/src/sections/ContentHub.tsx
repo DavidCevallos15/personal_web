@@ -24,8 +24,8 @@ const hideOnError = (e: SyntheticEvent<HTMLImageElement>) => {
  */
 export function ContentHub() {
   const longform = youtube.videos.filter((v) => !v.isShort);
-  const [featured, ...rest] = longform.length ? longform : youtube.videos;
-  const latest = [...rest, ...youtube.videos.filter((v) => v.isShort && v !== featured)].slice(0, 4);
+  const featured = longform[0] ?? youtube.videos[0];
+  const latest = youtube.videos.filter((v) => v.id !== featured?.id).slice(0, 4);
   const [tab, setTab] = useState(0);
   const avatar = avatarVideos[tab];
 
@@ -37,7 +37,7 @@ export function ContentHub() {
             id="content-heading"
             title="Desarrollo real"
             accent="en YouTube"
-            description="Arquitectura, desarrollo web, DevSecOps e IA aplicada, más videos producidos con avatares IA."
+            description="Redes, seguridad, desarrollo web e IA aplicada, más videos producidos con avatares IA."
           />
           <Reveal>
             <a
@@ -68,8 +68,13 @@ export function ContentHub() {
                   {latest.map((v) => (
                     <li key={v.id}>
                       <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="group block">
-                        <span className="block aspect-video overflow-hidden rounded-lg border border-border bg-surface">
+                        <span className="relative block aspect-video overflow-hidden rounded-lg border border-border bg-surface">
                           <img src={v.thumb} alt="" loading="lazy" decoding="async" onError={hideOnError} className="size-full object-cover motion-interactive transition-transform group-hover:scale-105" />
+                          {v.isShort && (
+                            <span className="absolute bottom-1.5 right-1.5 rounded bg-obsidian/85 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-wider text-text-primary backdrop-blur-sm">
+                              Short
+                            </span>
+                          )}
                         </span>
                         <span className="mt-2 block text-xs leading-snug text-text-muted line-clamp-2 group-hover:text-text-primary">{v.title}</span>
                       </a>

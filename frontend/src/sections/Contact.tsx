@@ -18,7 +18,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 const inputClass =
   'w-full rounded-xl border border-border bg-obsidian/70 px-4 py-3 text-sm text-text-primary placeholder:text-text-subtle motion-micro transition-[border-color,box-shadow] focus:border-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary/30';
 
-/** Contacto real y firma DC.dev: oro, proyectos reales y supervisión felina. */
+/** Contacto real y firma Manabit: oro, proyectos reales y supervisión felina. */
 export function Contact() {
   const { fine, reduced } = useInteractionMode();
   const [status, setStatus] = useState<Status>('idle');
@@ -26,7 +26,7 @@ export function Contact() {
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
 
-  // "Pedir demo" en las plantillas del Studio deja el mensaje escrito y enfoca el nombre.
+  // "Pedir demo" en las plantillas de Manabit deja el mensaje escrito y enfoca el nombre.
   useEffect(() => {
     const onPrefill = (event: Event) => {
       const message = (event as CustomEvent<string>).detail;
@@ -69,13 +69,17 @@ export function Contact() {
 
       <section id="contact" aria-labelledby="contact-heading" className="container-lg grid gap-12 py-20 md:grid-cols-2 md:py-24">
         <div>
-          <div className="mb-7 flex items-center gap-4"><img src="/media/avatar/neutral.webp" alt="" width="80" height="107" loading="lazy" className="size-20 rounded-xl bg-[#0b0f19]/10 object-cover object-top" /><span className="text-sm font-medium">David Cevallos<br />Desarrollador Full-Stack</span></div>
+          <div className="mb-7 flex items-center gap-4"><img src="/media/avatar/neutral.webp" alt="" width="80" height="107" loading="lazy" className="size-20 rounded-xl bg-[#0b0f19]/10 object-cover object-top" /><span className="text-sm font-medium">David Cevallos<br />Desarrollador Full-Stack · {profile.brand.name}</span></div>
           <h2 id="contact-heading" className="font-display text-5xl uppercase leading-[0.95] md:text-7xl">
             Trabajemos
             <span className="block">juntos</span>
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-pretty">
-            Webs para negocios, sistemas a medida y mantenimiento. Cuéntame qué necesitas y te respondo por correo.
+            Webs para negocios, sistemas a medida y mantenimiento. Cuéntame qué necesitas aquí o visita{' '}
+            <a href={profile.brand.url} target="_blank" rel="noreferrer" className="footer-link font-semibold underline decoration-current/40">
+              {profile.brand.fullName}
+            </a>{' '}
+            para ver servicios y precios.
           </p>
           <ul className="mt-8 space-y-4 font-mono text-sm">
             <li className="flex items-center gap-3">
@@ -137,14 +141,20 @@ export function Contact() {
 
       <footer className="container-lg">
         <div className="relative z-20 flex flex-wrap items-center justify-between gap-6 border-y border-current/20 py-5">
-          <nav aria-label="Enlaces del footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold"><a href="#hero" className="footer-link">Inicio</a><a href="#works" className="footer-link">Proyectos</a><a href="#studio" className="footer-link">Studio</a><a href={profile.socials.youtube} target="_blank" rel="noreferrer" className="footer-link">YouTube</a></nav>
+          <nav aria-label="Enlaces del footer" className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
+            <a href="#hero" className="footer-link">Inicio</a>
+            <a href="#manabit" className="footer-link">Manabit</a>
+            <a href="#works" className="footer-link">Proyectos</a>
+            <a href={profile.brand.url} target="_blank" rel="noreferrer" className="footer-link">Manabit Web</a>
+            <a href={profile.socials.youtube} target="_blank" rel="noreferrer" className="footer-link">YouTube</a>
+          </nav>
           <a href="#hero" className="footer-link inline-flex items-center gap-2 text-sm">Volver arriba<ArrowUp className="size-4" aria-hidden="true" /></a>
         </div>
         <div className="footer-wordmark relative select-none" data-testid="footer-wordmark"><motion.p aria-hidden="true" className="m-0 flex justify-between font-display uppercase leading-none" initial={false} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-          {'DC.DEV'.split('').map((letter, index) => <motion.span key={index} initial={reduced ? false : { opacity: .65, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6, delay: index * .035, ease: [.16, 1, .3, 1] }}>{letter}</motion.span>)}
+          {'MANABIT'.split('').map((letter, index) => <motion.span key={index} initial={reduced ? false : { opacity: .65, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6, delay: index * .035, ease: [.16, 1, .3, 1] }}>{letter}</motion.span>)}
         </motion.p>{fine && !reduced && <Suspense fallback={null}><FooterTrail /></Suspense>}</div>
         <div className="flex flex-col items-start justify-between gap-4 border-t border-current/20 py-7 text-xs sm:flex-row sm:items-center">
-        <p>© {new Date().getFullYear()} {profile.name}. Hecho en Ecuador.</p>
+        <p>© {new Date().getFullYear()} {profile.name} · {profile.brand.name}. Hecho en Ecuador.</p>
         <div className="flex items-center gap-4">
           <button type="button" onClick={openCookiePreferences} className="footer-link cursor-pointer">Cookies</button>
           <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="footer-link"><GithubIcon className="size-4" /></a>

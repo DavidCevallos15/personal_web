@@ -82,8 +82,8 @@ test('footer con proyectos reales y CV disponible', async ({ page, request }, in
 
 test('plantillas y proyectos no enlazan a GitHub; Pedir demo deja el mensaje en el contacto', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#studio a[href*="github.com"], #works a[href*="github.com"]')).toHaveCount(0);
-  await page.locator('#studio').scrollIntoViewIfNeeded();
+  await expect(page.locator('#manabit a[href*="github.com"], #works a[href*="github.com"]')).toHaveCount(0);
+  await page.locator('#manabit').scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Pedir demo' }).first().click();
   await expect(page.locator('#message')).toHaveValue(/plantilla Estudio Axis/);
   await expect(page.locator('#name')).toBeFocused();
@@ -92,8 +92,8 @@ test('plantillas y proyectos no enlazan a GitHub; Pedir demo deja el mensaje en 
 test('las flechas recorren las plantillas sin trackpad', async ({ page }, info) => {
   test.skip(info.project.name === 'mobile');
   await page.goto('/');
-  await page.locator('#studio-templates').scrollIntoViewIfNeeded();
-  const list = page.locator('#studio-templates');
+  await page.locator('#manabit-templates').scrollIntoViewIfNeeded();
+  const list = page.locator('#manabit-templates');
   await expect(page.getByRole('button', { name: 'Plantilla anterior' })).toBeDisabled();
   await page.getByRole('button', { name: 'Siguiente plantilla' }).click();
   await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);

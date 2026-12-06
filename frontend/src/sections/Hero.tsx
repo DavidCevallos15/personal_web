@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { HeroAvatar } from '@/components/HeroAvatar';
 import { ReactiveName } from '@/components/motion/ReactiveName';
 import { DottedSurface } from '@/components/ui/DottedSurface';
+import { ManabitMark } from '@/components/ui/Icons';
 import { VideoBg } from '@/components/motion/VideoBg';
 import { profile } from '@/data/profile';
 import { video } from '@/lib/media';
@@ -14,7 +15,7 @@ const catLoop = video('dc-dev-loop');
 
 /**
  * Hero tipo póster de cine: nombre gigante detrás, avatar al centro rompiendo el titular,
- * círculo de acento, "créditos" arriba y badge con la gata del Studio abajo a la derecha.
+ * círculo de acento, "créditos" arriba y badge con la gata de Manabit abajo a la derecha.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -66,7 +67,7 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Fila superior: tags + ubicación */}
+      {/* Fila superior: estado, marca Manabit y chips de stack */}
       <motion.div style={{ opacity: fade }} className="container-lg absolute inset-x-0 top-[84px] z-30 flex items-center justify-between gap-4">
         <motion.div {...enter(0.2, -8)} className="flex flex-wrap items-center gap-2">
           <span
@@ -78,6 +79,16 @@ export function Hero() {
             <span className={cn('size-1.5 animate-pulse rounded-full', glitch ? 'bg-red-500' : 'bg-accent-green')} aria-hidden="true" />
             {glitch ? 'AI_OVERRIDE: DETECTED' : 'Disponible para proyectos'}
           </span>
+          <a
+            href={profile.brand.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-accent-primary/45 bg-surface/75 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-text-primary backdrop-blur-sm motion-micro transition-[border-color,color,transform] hover:border-accent-primary hover:text-accent-primary active:scale-[0.97]"
+          >
+            <ManabitMark className="size-3.5 text-text-primary" />
+            <span>{profile.brand.name}</span>
+            <ArrowUpRight className="size-3 text-accent-primary motion-interactive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
           {profile.chips.map((chip) => (
             <span key={chip} className="hidden rounded-full border border-border px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-text-muted md:inline-flex">
               {chip}
@@ -104,7 +115,7 @@ export function Hero() {
         className="absolute inset-x-0 top-[27%] z-10 select-none text-center font-display uppercase leading-[0.82] tracking-[-0.01em] text-poster md:top-[28%]"
       >
         <span className="sr-only">
-          {profile.name}, {profile.role}
+          {profile.name}, {profile.role} · {profile.brand.role}
         </span>
         <span aria-hidden="true" className="inline-flex overflow-hidden text-[clamp(4.6rem,21vw,26rem)] md:text-[clamp(6rem,19.5vw,26rem)]">
           {profile.displayName.split('').map((letter, i) => (
@@ -128,7 +139,7 @@ export function Hero() {
         aria-hidden="true"
         className="absolute right-[1.2vw] top-[43%] z-10 hidden origin-center rotate-90 font-display text-[clamp(1rem,1.8vw,2rem)] tracking-widest text-poster lg:block"
       >
-        [DC.dev]
+        [MANABIT]
       </motion.p>
 
       {/* Tira de perforaciones */}
@@ -153,8 +164,18 @@ export function Hero() {
 
       {/* Historia (abajo izquierda) */}
       <motion.div style={{ opacity: fade }} className="container-lg absolute inset-x-0 bottom-6 z-30 flex items-end justify-between gap-6 md:bottom-10">
-        <motion.div {...enter(0.8)} className="hidden max-w-[300px] md:block">
-          <p className="mb-2 font-display text-lg uppercase tracking-wide text-text-primary">{profile.role}</p>
+        <motion.div {...enter(0.8)} className="hidden max-w-[320px] md:block">
+          <p className="font-display text-lg uppercase tracking-wide text-text-primary">{profile.role}</p>
+          <a
+            href={profile.brand.url}
+            target="_blank"
+            rel="noreferrer"
+            className="mb-2 mt-0.5 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent-primary hover:underline"
+          >
+            <ManabitMark className="size-3.5 text-text-primary" />
+            {profile.brand.role}
+            <ArrowUpRight className="size-3" aria-hidden="true" />
+          </a>
           <p className="text-sm leading-relaxed text-text-muted text-pretty">{profile.bio}</p>
         </motion.div>
 
@@ -167,23 +188,23 @@ export function Hero() {
             Trabajemos
             <ArrowUpRight className="size-5 motion-interactive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           </a>
-          <StudioBadge />
+          <ManabitBadge />
         </motion.div>
       </motion.div>
     </section>
   );
 }
 
-/** Badge circular: texto girando + la gata de DC.dev moviendo la cola. Lleva a #studio. */
-function StudioBadge() {
+/** Badge circular: texto girando + la gata de Manabit moviendo la cola. Lleva a #manabit. */
+function ManabitBadge() {
   return (
-    <a href="#studio" aria-label="Conoce DC.dev Studio" className="group relative block size-[92px] shrink-0 md:size-[118px]">
+    <a href="#manabit" aria-label="Conoce Manabit Sistemas" className="group relative block size-[92px] shrink-0 md:size-[118px]">
       <svg viewBox="0 0 120 120" className="absolute inset-0 size-full animate-spin-slow motion-reduce:animate-none" aria-hidden="true">
         <defs>
           <path id="badge-circle" d="M60,60 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" />
         </defs>
-        <text className="fill-text-primary font-mono text-[9.5px] uppercase tracking-[0.18em]">
-          <textPath href="#badge-circle">DC.dev Studio · supervisión felina · </textPath>
+        <text className="fill-text-primary font-mono text-[9.5px] uppercase tracking-[0.16em]">
+          <textPath href="#badge-circle">Manabit Sistemas · supervisión felina · </textPath>
         </text>
       </svg>
       <span className="absolute inset-[18%] overflow-hidden rounded-full border border-accent-primary/60 bg-void motion-interactive transition-transform group-hover:scale-105">

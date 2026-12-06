@@ -2,8 +2,10 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent, type Pointer
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { VideoBg } from '@/components/motion/VideoBg';
-import { SectionHeading } from '@/components/motion/Reveal';
-import { studioTemplates, type StudioTemplate } from '@/data/studio';
+import { Reveal, SectionHeading } from '@/components/motion/Reveal';
+import { ManabitMark } from '@/components/ui/Icons';
+import { manabitServices, manabitTemplates, type ManabitTemplate } from '@/data/manabit';
+import { profile } from '@/data/profile';
 import { requestContact } from '@/lib/contactPrefill';
 import { img, video } from '@/lib/media';
 import { ease } from '@/lib/motion';
@@ -13,35 +15,90 @@ const catLoop = video('dc-dev-loop');
 const DRAG_THRESHOLD = 6;
 
 /**
- * DC.dev Studio: landings para negocios locales. Una sola sección:
- * la gata de DC.dev en su escritorio como fondo completo + plantillas reales encima.
- * Las plantillas no enlazan al código: "Pedir demo" deja el mensaje escrito en el contacto.
+ * Manabit Sistemas: marca de desarrollo web y sistemas para negocios locales.
+ * Conserva el video de la gata como fondo completo + accesos a Manabit y demos por rubro.
  */
-export function Studio() {
+export function Manabit() {
   return (
-    <section id="studio" aria-labelledby="studio-heading" className="relative isolate overflow-hidden border-y border-border bg-void">
+    <section id="manabit" aria-labelledby="manabit-heading" className="relative isolate overflow-hidden border-y border-border bg-void">
       <VideoBg
         asset={catLoop}
-        label="La gata de DC.dev frente a la ThinkPad, moviendo la cola"
-        className="studio-video aspect-video w-full object-cover md:absolute md:inset-0 md:-z-20 md:aspect-auto md:size-full"
+        label="La gata de Manabit frente a la ThinkPad, moviendo la cola"
+        className="manabit-video aspect-video w-full object-cover md:absolute md:inset-0 md:-z-20 md:aspect-auto md:size-full"
       />
-      <div className="studio-scrim absolute inset-0 -z-10 hidden md:block" aria-hidden="true" />
+      <div className="manabit-scrim absolute inset-0 -z-10 hidden md:block" aria-hidden="true" />
 
-      <div className="container-lg flex pt-8 md:min-h-[min(72svh,680px)] md:items-end md:pt-28">
-        <SectionHeading
-          id="studio-heading"
-          eyebrow="DC.dev Studio"
-          title="Landings para"
-          accent="negocios reales"
-          description="Sitios rápidos y animados para negocios locales, construidos sobre plantillas propias que se adaptan a cada marca. ¿Te interesa una? Pídeme la demo."
-          className="studio-copy relative max-w-xl"
-        />
+      <div className="container-lg flex pt-8 md:min-h-[min(74svh,700px)] md:items-end md:pt-28">
+        <div className="manabit-copy relative max-w-2xl">
+          <Reveal className="mb-4 flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent-primary/40 bg-obsidian/75 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-text-primary backdrop-blur-sm">
+              <ManabitMark className="size-3.5 text-text-primary" />
+              {profile.brand.fullName}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-electric">
+              Portoviejo y Manta
+            </span>
+          </Reveal>
+
+          <SectionHeading
+            id="manabit-heading"
+            title="Tu área de sistemas,"
+            accent="en Manabí"
+            description="Bajo Manabit diseño páginas web, presencia en Google Maps y sistemas a la medida para negocios locales, con atención directa conmigo."
+          />
+
+          <Reveal delay={0.08} className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={profile.brand.url}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent-primary px-5 py-2.5 text-sm font-semibold text-[#0b0f19] motion-micro transition-[filter,transform] hover:brightness-110 active:scale-[0.97]"
+            >
+              Visitar {profile.brand.name}
+              <ArrowUpRight className="size-4 motion-interactive transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+            <a
+              href={`${profile.brand.url}servicios`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-obsidian/70 px-4 py-2.5 text-sm font-medium text-text-primary backdrop-blur-sm motion-micro transition-[border-color,color,transform] hover:border-accent-primary/70 hover:text-accent-primary active:scale-[0.97]"
+            >
+              Ver servicios y precios
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </Reveal>
+
+          <Reveal delay={0.14} className="mt-5">
+            <ul aria-label="Líneas de servicio de Manabit" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {manabitServices.map((service) => (
+                <li key={service.id}>
+                  <a
+                    href={service.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-center justify-between gap-2.5 rounded-xl border border-border/80 bg-obsidian/70 px-3 py-2 text-xs backdrop-blur-sm motion-micro transition-[border-color,transform] hover:border-accent-primary/60 active:scale-[0.98]"
+                  >
+                    <span>
+                      <span className="block font-semibold text-text-primary group-hover:text-accent-primary">{service.name}</span>
+                      <span className="block font-mono text-[10px] text-text-subtle">{service.detail}</span>
+                    </span>
+                    {service.badge && (
+                      <span className="rounded-full border border-accent-electric/40 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-accent-electric">
+                        {service.badge}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </div>
 
       <TemplateCarousel />
 
       <p className="container-lg pb-6 text-right font-mono text-[11px] uppercase tracking-widest text-text-subtle">
-        La gerente de DC.dev en horario de oficina
+        La gerente de Manabit en horario de oficina
       </p>
     </section>
   );
@@ -119,13 +176,13 @@ function TemplateCarousel() {
   return (
     <div className="relative mt-10 md:mt-12">
       <div className="container-lg mb-5 flex items-end justify-between gap-4">
-        <h3 className="font-display text-2xl uppercase tracking-wide text-text-primary md:text-3xl">Plantillas del estudio</h3>
+        <h3 className="font-display text-2xl uppercase tracking-wide text-text-primary md:text-3xl">Demos por rubro · Manabit</h3>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => step(-1)}
             disabled={edges.start}
-            aria-controls="studio-templates"
+            aria-controls="manabit-templates"
             aria-label="Plantilla anterior"
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-border bg-obsidian/70 text-text-primary backdrop-blur motion-micro transition-[border-color,opacity,transform] hover:border-accent-primary active:scale-[0.97] disabled:cursor-default disabled:opacity-35"
           >
@@ -135,7 +192,7 @@ function TemplateCarousel() {
             type="button"
             onClick={() => step(1)}
             disabled={edges.end}
-            aria-controls="studio-templates"
+            aria-controls="manabit-templates"
             aria-label="Siguiente plantilla"
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-border bg-obsidian/70 text-text-primary backdrop-blur motion-micro transition-[border-color,opacity,transform] hover:border-accent-primary active:scale-[0.97] disabled:cursor-default disabled:opacity-35"
           >
@@ -145,10 +202,10 @@ function TemplateCarousel() {
       </div>
 
       <ul
-        id="studio-templates"
+        id="manabit-templates"
         ref={scroller}
         data-cursor="Arrastra"
-        aria-label="Plantillas del estudio"
+        aria-label="Demos por rubro de Manabit"
         onScroll={updateEdges}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -161,7 +218,7 @@ function TemplateCarousel() {
           dragging ? 'cursor-grabbing snap-none' : 'cursor-grab snap-x snap-mandatory',
         )}
       >
-        {studioTemplates.map((t, i) => (
+        {manabitTemplates.map((t, i) => (
           <motion.li
             key={t.id}
             className="w-[78vw] shrink-0 snap-start sm:w-[400px]"
@@ -178,9 +235,9 @@ function TemplateCarousel() {
   );
 }
 
-function TemplateCard({ template: t }: { template: StudioTemplate }) {
+function TemplateCard({ template: t }: { template: ManabitTemplate }) {
   const shot = img('projects', t.image, 'card');
-  const ask = () => requestContact(`Hola David, me interesa la plantilla ${t.name} (${t.niche}). ¿Me puedes mostrar la demo y contarme cómo quedaría con mi marca?`);
+  const ask = () => requestContact(`Hola David, me interesa la plantilla ${t.name} (${t.niche}) de Manabit. ¿Me puedes mostrar la demo y contarme cómo quedaría con mi marca?`);
 
   return (
     <article className="group overflow-hidden rounded-2xl border border-border bg-obsidian/90 backdrop-blur-sm motion-interactive transition-colors hover:border-accent-primary/60">

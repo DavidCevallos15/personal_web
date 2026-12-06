@@ -1,6 +1,6 @@
 /**
  * @author David Cevallos
- * @project DC.dev · personal_web v4
+ * @project davidcevallos.me · Manabit
  * @skills web-animation-stack + design-taste-frontend + motion principles (Emil Kowalski)
  */
 import { useEffect, useState } from 'react';
@@ -11,7 +11,7 @@ import { PointerExperience } from '@/components/motion/PointerExperience';
 import { EasterEggs, ReminderWidget } from '@/components/easter/EasterEggs';
 import { StickyTabs } from '@/components/ui/StickyTabs';
 import { Hero } from '@/sections/Hero';
-import { Studio } from '@/sections/Studio';
+import { Manabit } from '@/sections/Manabit';
 import { Projects } from '@/sections/Projects';
 import { Certificates } from '@/sections/Certificates';
 import { TechStack } from '@/sections/TechStack';
@@ -53,7 +53,7 @@ export default function App() {
       <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
       <main>
         <Hero />
-        <Studio />
+        <Manabit />
         <StickyTabs mainNavHeight="4rem">
           <StickyTabs.Item title="Proyectos destacados" id="works">
             <Projects />

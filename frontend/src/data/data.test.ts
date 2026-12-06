@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { certifications, techStack } from './content';
 import { profile } from './profile';
 import { projects } from './projects';
-import { studioTemplates } from './studio';
+import { manabitServices, manabitTemplates } from './manabit';
 import { galleryItems, img } from '@/lib/media';
 
 const PUBLIC = path.resolve(import.meta.dirname, '../../public');
@@ -13,7 +13,7 @@ const exists = (url: string) => existsSync(path.join(PUBLIC, decodeURIComponent(
 describe('integridad de contenido', () => {
   it('cada proyecto y plantilla tiene su imagen optimizada en disco', () => {
     for (const p of projects.filter((p) => p.image)) expect(exists(img('projects', p.image!, 'card').src), p.id).toBe(true);
-    for (const t of studioTemplates) expect(exists(img('projects', t.image, 'card').src), t.id).toBe(true);
+    for (const t of manabitTemplates) expect(exists(img('projects', t.image, 'card').src), t.id).toBe(true);
   });
 
   it('ids de proyectos únicos y cada proyecto con demo o captura', () => {
@@ -22,7 +22,7 @@ describe('integridad de contenido', () => {
   });
 
   it('proyectos y plantillas no enlazan a repositorios (código privado)', () => {
-    expect(JSON.stringify({ projects, studioTemplates })).not.toMatch(/github\.com/i);
+    expect(JSON.stringify({ projects, manabitTemplates })).not.toMatch(/github\.com/i);
   });
 
   it('certificaciones: fecha YYYY-MM, ids únicos y archivos/miniaturas existentes', () => {
@@ -43,8 +43,9 @@ describe('integridad de contenido', () => {
     }
   });
 
-  it('sin em-dash ni en-dash en el copy visible (regla anti-slop)', () => {
-    const copy = JSON.stringify({ profile, projects, studioTemplates, techStack });
+  it('sin em-dash ni en-dash ni referencias a DC.dev en el copy visible', () => {
+    const copy = JSON.stringify({ profile, projects, manabitServices, manabitTemplates, techStack });
     expect(copy).not.toMatch(/[—–]/);
+    expect(copy).not.toMatch(/dc\.dev/i);
   });
 });
