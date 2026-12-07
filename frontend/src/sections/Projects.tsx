@@ -110,7 +110,7 @@ function ProjectCard({ project, big }: { project: Project; big: boolean }) {
                 decoding="async"
                 width={480}
                 height={360}
-                className="size-full object-cover"
+                className="absolute inset-0 size-full object-cover"
               />
             }
           />
@@ -127,7 +127,7 @@ function ProjectCard({ project, big }: { project: Project; big: boolean }) {
         ) : (
           <div className="flex size-full items-center justify-center bg-[radial-gradient(circle_at_30%_20%,rgba(var(--accent-gemini-rgb),0.25),transparent_60%),linear-gradient(135deg,var(--color-void),var(--color-surface))]">
             {shot ? (
-              <img src={shot.src} width={shot.w} height={shot.h} alt="" loading="lazy" className="size-24 drop-shadow-2xl" />
+              <img src={shot.src} width={shot.w} height={shot.h} alt={`Ícono de ${project.title}`} loading="lazy" className="size-24 rounded-2xl object-cover drop-shadow-2xl" />
             ) : (
               <span className="font-display text-6xl uppercase text-text-primary/15">{project.title.slice(0, 2)}</span>
             )}

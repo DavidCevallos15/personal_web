@@ -1567,14 +1567,14 @@
     "crucidrive-icon": {
       "name": "crucidrive-icon",
       "original": {
-        "w": 512,
-        "h": 512
+        "w": 1024,
+        "h": 1024
       },
       "variants": {
         "card": {
           "src": "/media/projects/crucidrive-icon-card.webp",
-          "w": 512,
-          "h": 512
+          "w": 960,
+          "h": 960
         }
       }
     },

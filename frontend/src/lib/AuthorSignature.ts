@@ -17,7 +17,7 @@ export function mountAuthorSignature(): void {
 
   console.log('%c⚡ davidcevallos.me · Manabit', STYLES.title)
   console.log('%cDavid Cevallos · Desarrollador Full-Stack', STYLES.sub)
-  console.log('%cIngeniería en TI (UTM) · Manabí, Ecuador', STYLES.muted)
+  console.log('%cIngeniería en TI · Manabí, Ecuador', STYLES.muted)
   console.log('%c─────────────────────────────────────────────────────────', STYLES.muted)
   console.log('%c⚠ Este código es propiedad intelectual del autor.', STYLES.warn)
   console.log('%cReproducción parcial o total requiere autorización escrita.', STYLES.warn)
@@ -63,7 +63,7 @@ function triggerEasterEgg(): void {
       David Cevallos
     </p>
     <p style="font-size:14px;color:#8B8A9B;margin:0">
-      Full-Stack · Manabit Sistemas · UTM
+      Ing. en TI · Full-Stack · Manabit Sistemas
     </p>
     <p style="font-size:12px;color:#2A2A38;margin-top:48px">
       ESC para cerrar

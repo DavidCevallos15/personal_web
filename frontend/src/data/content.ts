@@ -56,25 +56,26 @@ export interface TechGroup {
 }
 export const techStack: TechGroup[] = [
   {
-    title: 'Frontend',
+    title: 'Frontend y móvil',
     items: [
       { name: 'React · Next.js · TypeScript', use: 'Interfaces adaptables y componentes reutilizables.' },
-      { name: 'Tailwind CSS v4 · Motion', use: 'Sistemas de diseño con tokens y animación con presupuesto de rendimiento.' },
+      { name: 'Expo · React Native', use: 'Aplicaciones móviles multiplataforma (CruciDrive).' },
+      { name: 'Tailwind CSS v4 · Vite · Motion', use: 'Sistemas de diseño con tokens y animación con presupuesto de rendimiento.' },
     ],
   },
   {
     title: 'Backend y datos',
     items: [
-      { name: 'Node.js · Express · Django', use: 'APIs REST, autenticación y lógica de negocio.' },
-      { name: 'PostgreSQL · Prisma · Supabase', use: 'Modelado relacional, RLS, storage y auth.' },
+      { name: 'Node.js · Express · Python · Django', use: 'APIs REST, autenticación y lógica de negocio.' },
+      { name: 'PostgreSQL · Prisma ORM · Supabase', use: 'Modelado relacional, RLS, storage y auth.' },
     ],
   },
   {
     title: 'Entrega y seguridad',
     items: [
-      { name: 'Docker · Nginx · Linux', use: 'Despliegue en infraestructura propia (HPVC) y en la nube.' },
+      { name: 'Docker · Nginx · Linux (Fedora, AlmaLinux)', use: 'Despliegue en infraestructura propia (HPVC) y en la nube.' },
       { name: 'Vercel · Azure SWA · GitHub Actions', use: 'CI con lint, tests y build antes de cada deploy.' },
-      { name: 'Zod · Helmet · JWT HttpOnly', use: 'Validación de entradas, cabeceras seguras y control por roles.' },
+      { name: 'Zod · Helmet · JWT HttpOnly · RBAC', use: 'Validación de entradas, cabeceras seguras y verificación alineada a OWASP.' },
     ],
   },
   {

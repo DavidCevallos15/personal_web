@@ -69,7 +69,7 @@ export function Contact() {
 
       <section id="contact" aria-labelledby="contact-heading" className="container-lg grid gap-12 py-20 md:grid-cols-2 md:py-24">
         <div>
-          <div className="mb-7 flex items-center gap-4"><img src="/media/avatar/neutral.webp" alt="" width="80" height="107" loading="lazy" className="size-20 rounded-xl bg-[#0b0f19]/10 object-cover object-top" /><span className="text-sm font-medium">David Cevallos<br />Desarrollador Full-Stack · {profile.brand.name}</span></div>
+          <div className="mb-7 flex items-center gap-4"><img src="/media/avatar/profile.webp" alt="" width="80" height="80" loading="lazy" className="size-20 rounded-xl bg-[#0b0f19]/10 object-cover object-top ring-1 ring-[#0b0f19]/15" /><span className="text-sm font-medium">David Cevallos<br />Ing. en TI · Full-Stack · {profile.brand.name}</span></div>
           <h2 id="contact-heading" className="font-display text-5xl uppercase leading-[0.95] md:text-7xl">
             Trabajemos
             <span className="block">juntos</span>

@@ -178,7 +178,7 @@
         body: JSON.stringify({
           access_key: accessKey,
           subject: 'Círculo · ' + planLabel + ' · ' + name,
-          from_name: 'Círculo · DC.dev',
+          from_name: 'Círculo · davidcevallos.me',
           name: name,
           email: email,
           message: formattedMessage,
