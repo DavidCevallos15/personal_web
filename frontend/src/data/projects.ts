@@ -46,12 +46,14 @@ export const projects: Project[] = [
   {
     id: 'crucidrive',
     title: 'CruciDrive',
-    summary: 'App móvil para pedir tricimotos y enviar encomiendas en Crucita, Manabí, con roles de pasajero y conductor. La lidero de punta a punta: app móvil, base de datos y backend.',
+    summary: 'App móvil y web para pedir tricimotos y enviar encomiendas en Crucita, Manabí, con roles de pasajero y conductor. La lidero de punta a punta: app, base de datos y backend.',
     category: 'producto',
-    context: 'App móvil · Crucita',
+    context: 'App móvil y web · Crucita',
     tags: ['Expo', 'React Native', 'Supabase', 'Node.js'],
-    image: 'crucidrive-icon',
-    status: 'en desarrollo',
+    image: 'crucidrive',
+    demoUrl: 'https://app.tricimoto.app/',
+    demoLabel: 'Abrir app',
+    status: 'en producción',
     featured: true,
   },
   {

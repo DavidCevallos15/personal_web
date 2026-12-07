@@ -1578,6 +1578,20 @@
         }
       }
     },
+    "crucidrive": {
+      "name": "crucidrive",
+      "original": {
+        "w": 1200,
+        "h": 630
+      },
+      "variants": {
+        "card": {
+          "src": "/media/projects/crucidrive-card.webp",
+          "w": 960,
+          "h": 504
+        }
+      }
+    },
     "cuntur": {
       "name": "cuntur",
       "original": {
