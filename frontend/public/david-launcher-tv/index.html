@@ -15,9 +15,36 @@
 <link rel="preload" as="image" href="./assets/scrub/first-mobile.webp" media="(max-width: 859px)" fetchpriority="high">
   <script type="module" crossorigin src="/david-launcher-tv/assets/index-zpDvNuZX.js"></script>
   <link rel="stylesheet" crossorigin href="/david-launcher-tv/assets/index-DsllkLSH.css">
+  <link rel="stylesheet" href="./assets/demostracion-v070.css">
+  <script type="module" src="./assets/demostracion-v070.js"></script>
 </head>
 <body class="bg-bg text-fg antialiased">
 <div id="root"></div>
+<template id="launcher-demo-template">
+  <section id="demostracion" class="launcher-demo" aria-labelledby="launcher-demo-title">
+    <div class="launcher-demo__intro">
+      <div>
+        <p class="launcher-demo__eyebrow">Guía en video · v0.7.0</p>
+        <h2 id="launcher-demo-title">Mira cómo funciona.</h2>
+        <p class="launcher-demo__sub">Instala, personaliza y controla tu TV.</p>
+      </div>
+      <span class="launcher-demo__duration">4:54 min · Español</span>
+    </div>
+    <div class="launcher-demo__card">
+      <video controls playsinline preload="none" width="1280" height="720" poster="./assets/tutorial-v070-poster.webp" aria-label="Guía ilustrada de David Launcher TV 0.7.0">
+        <source src="./assets/tutorial-v070.mp4" type="video/mp4">
+        Tu navegador no puede reproducir el video. <a href="./assets/tutorial-v070.mp4">Ver el archivo MP4</a>.
+      </video>
+      <div class="launcher-demo__details">
+        <div>
+          <h3>Del primer arranque a tu pantalla personalizada.</h3>
+          <p>Guía ilustrada: instalación con Downloader, configuración con el mando, fondos y control desde el celular.</p>
+        </div>
+        <a class="launcher-demo__cta" href="#instalar">Instalar en el TV <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</template>
 <noscript>
   <p style="padding:24px;font:18px system-ui;color:#fff;background:#05070f">
     Descarga directa: <a style="color:#8fa8ff" href="https://github.com/DavidCevallos15/david-launcher-tv/releases/latest/download/david-launcher-tv.apk">David Launcher TV (.apk)</a> ·
