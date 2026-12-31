@@ -60,6 +60,8 @@ export function Cat({ host, seat, fond = false, onLive, onAct }: Props) {
         if (!alive || !near || mine !== turn) return;
         const cat = await mountCat(el, canvas, {
           seat: place,
+          // `#fps` en la dirección: rendimiento real en el equipo de quien mira
+          onRate: window.location.hash === '#fps' ? (text) => { if (slot.current) slot.current.dataset.rate = text; } : undefined,
           onAct: (act) => calls.current.onAct?.(act),
           // iOS quita la GPU a las pestañas en segundo plano: se vuelve a montar al regresar
           onLost: () => { unmount(); losses += 1; if (losses < 4) window.setTimeout(() => { if (alive && near && !document.hidden) void mount(); }, 600); },
@@ -97,7 +99,7 @@ export function Cat({ host, seat, fond = false, onLive, onAct }: Props) {
   return (
     <div className="absolute inset-0 z-10 [&>*]:pointer-events-none" aria-hidden="true" data-testid="cat">
       <img ref={image} src={poster} alt="" className="absolute max-w-none" style={{ visibility: 'hidden' }} />
-      <div ref={slot} className="[&>canvas]:pointer-events-auto" />
+      <div ref={slot} className="[&>canvas]:pointer-events-auto data-rate:before:absolute data-rate:before:bottom-2 data-rate:before:left-2 data-rate:before:bg-tinta data-rate:before:p-2 data-rate:before:content-[attr(data-rate)]" />
     </div>
   );
 }
