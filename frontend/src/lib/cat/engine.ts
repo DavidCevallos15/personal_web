@@ -168,7 +168,16 @@ export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAsse
     }
   };
 
+  // Solo con `#fps`: tiempo real de la GPU por cuadro
+  const timer = gl.getExtension('EXT_disjoint_timer_query_webgl2') as { TIME_ELAPSED_EXT: number } | null;
+  let query: WebGLQuery | null = null, gpu = 0;
+  const time = (work: () => void) => {
+    if (!timer || query) { work(); if (query && gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE)) { gpu = gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(query); query = null; } return; }
+    query = gl.createQuery(); gl.beginQuery(timer.TIME_ELAPSED_EXT, query); work(); gl.endQuery(timer.TIME_ELAPSED_EXT);
+  };
+
   return {
+    time, gpu: () => gpu, name: () => String(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)),
     /** El nombre completo y su sombra en el suelo, sin la gata: se dibuja una vez por tamaño y se copia a otro lienzo. */
     scenery(sign: Sign, view: View, sky: Triple, glow: Triple) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

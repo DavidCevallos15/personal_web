@@ -83,7 +83,7 @@ export async function mountCat(hero: HTMLElement, canvas: HTMLCanvasElement, { s
   let sign: Sign | undefined, tail: Chain | null = null;
   let tier = fine ? 0 : 1, unit = 1, eye = { x: 0, y: 0 }, clock = 0, last = 0, raf = 0, visible = true, frames = 0, spent = 0, settle = 60, bad = 0, good = 0, climbs = 0;
   let scene: Scene | null = null, playing: Act | null = null, pose: Pose = restPose(), idle = 0, moved = -9;
-  let blinkAt = 2.2, slow = false, flick = { at: 5, side: 0 }, tilt = { at: 7, value: 0 }, startled = 0, fond = false, phase = 0, drawn = '';
+  let blinkAt = 2.2, slow = false, flick = { at: 5, side: 0 }, tilt = { at: 7, value: 0 }, startled = 0, fond = false, phase = 0, drawn = '', busy = 0;
 
   const near = CAMERA / (CAMERA - FRONT);
   /** Píxeles del hero ↔ unidades de la escena, en el plano de la cara de las letras. */
@@ -220,10 +220,11 @@ export async function mountCat(hero: HTMLElement, canvas: HTMLCanvasElement, { s
     const now = ms / 1000, raw = last ? now - last : 0.016, dt = Math.min(raw, 0.05);
     last = now; clock += dt;
     // Los primeros cuadros compilan shaders: no dicen nada del equipo
-    if (settle > 0) settle -= 1; else { spent += raw; frames += 1; }
+    // Más de 0,25 s es el navegador frenando una ventana tapada, no el equipo: tampoco cuenta
+    if (raw > 0.25) frames = spent = 0; else if (settle > 0) settle -= 1; else { spent += raw; frames += 1; }
     if (frames === 30) {
-      const mean = spent / 30; frames = spent = 0;
-      onRate?.(`${Math.round(1 / mean)} fps, ${canvas.width} × ${canvas.height}, ${TIERS[tier][1]} capas`);
+      const mean = spent / frames; frames = spent = 0;
+      onRate?.(`${Math.round(1 / mean)} fps, ${canvas.width} × ${canvas.height}, ${TIERS[tier][1]} capas, GPU ${cat.gpu().toFixed(1)} ms, JS ${busy.toFixed(1)} ms, ${cat.name()}`);
       // Un tirón aislado no cuenta: baja tras tres mediciones malas y vuelve a subir si hay margen
       bad = mean > 1 / 45 ? bad + 1 : 0; good = mean < 1 / 57 ? good + 1 : 0;
       if (bad >= 3 && tier < TIERS.length - 1) { tier += 1; bad = good = 0; settle = 12; resize(); }
@@ -238,7 +239,9 @@ export async function mountCat(hero: HTMLElement, canvas: HTMLCanvasElement, { s
     // Si nadie la molesta, se entretiene sola
     idle = playing || (look.active && clock - moved < 2) ? 0 : idle + dt;
     if (!calm && idle > 11) act((['lamer', 'lamer', 'girar', 'dormir'] as const)[Math.floor(Math.random() * 4)]);
-    live(dt); draw();
+    const start = performance.now();
+    live(dt); if (onRate) cat.time(draw); else draw();
+    busy += (performance.now() - start - busy) * 0.1;
   }
   const run = () => { if (visible && !document.hidden && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
   const pause = () => { cancelAnimationFrame(raf); raf = 0; };
