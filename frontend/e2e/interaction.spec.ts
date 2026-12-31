@@ -23,6 +23,7 @@ test('Negra vive solo en el hero y se libera al alejarse', async ({ page }) => {
 test('la lista de proyectos cambia la vista previa con el mouse', async ({ page }, info) => {
   test.skip(info.project.name === 'mobile');
   await page.goto('/');
+  await expect(page.getByTestId('gate')).toHaveCount(0, { timeout: 30_000 });
   const row = page.locator('li', { has: page.getByRole('heading', { name: 'Inforario UTM' }) });
   await row.scrollIntoViewIfNeeded();
   await row.hover();
