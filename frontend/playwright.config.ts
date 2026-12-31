@@ -4,7 +4,7 @@ const isCI = !!process.env.CI;
 
 export default defineConfig({
   testDir: './e2e',
-  timeout: 30_000,
+  timeout: 90_000, // el 3D se dibuja por CPU en CI
   retries: isCI ? 1 : 0,
   reporter: isCI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
@@ -12,6 +12,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     // Bloquea red externa (YouTube/HeyGen/Web3Forms): los tests no dependen de terceros
     serviceWorkers: 'block',
+    launchOptions: { args: ['--enable-unsafe-swiftshader'] },
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },

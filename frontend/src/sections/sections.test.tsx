@@ -1,62 +1,66 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
-import { Projects } from './Projects';
-import { Certificates } from './Certificates';
-import { Game } from './Game';
-import { game } from '@/data/game';
-import { projects } from '@/data/projects';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { cases, otherProjects } from '@/data/cases';
 import { certifications } from '@/data/content';
+import { projects } from '@/data/projects';
+import { About } from './About';
+import { Cases } from './Cases';
+import { Contact } from './Contact';
+import { Hero } from './Hero';
+import { MoreProjects } from './MoreProjects';
 
-describe('<Projects />', () => {
-  it('muestra 6 proyectos y expande el resto con "Ver más"', async () => {
-    render(<Projects />);
-    expect(screen.getAllByRole('article')).toHaveLength(6);
-    await userEvent.click(screen.getByRole('button', { name: /ver \d+ proyectos más/i }));
-    expect(screen.getAllByRole('article')).toHaveLength(projects.length);
-  });
+beforeAll(() => {
+  class Observer { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } }
+  vi.stubGlobal('IntersectionObserver', Observer);
+  vi.stubGlobal('ResizeObserver', Observer);
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) { this.open = true; };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) { this.open = false; this.dispatchEvent(new Event('close')); };
+});
 
-  it('carga la demo de Círculo al pulsar reproducir', async () => {
-    render(<Projects />);
-    const title = screen.getByRole('heading', { name: 'Círculo' });
-    const card = within(title.closest('article')!);
-    expect(card.queryByTitle('Demo de Círculo')).not.toBeInTheDocument();
-    expect(card.getByRole('link', { name: /ver en youtube/i })).toHaveAttribute('href', 'https://youtu.be/eq55KiQmleI');
-    expect(card.getByRole('link', { name: /descargar gratis círculo/i })).toHaveAttribute('href', '/circulo/');
-    await userEvent.click(card.getByRole('button', { name: 'Reproducir: Demo de Círculo' }));
-    expect(card.getByTitle('Demo de Círculo')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/eq55KiQmleI?autoplay=1&rel=0');
-  });
-
-  it('filtra por categoría', async () => {
-    render(<Projects />);
-    await userEvent.click(screen.getByRole('tab', { name: 'Seguridad' }));
-    const expected = projects.filter((p) => p.category === 'seguridad').length;
-    // AnimatePresence mantiene las cards salientes hasta terminar su exit
-    await waitFor(() => expect(screen.getAllByRole('article')).toHaveLength(expected));
-    const cards = screen.getAllByRole('article');
-    expect(within(cards[0]).getByRole('heading')).toHaveTextContent(/crypto|sanitizer/i);
+describe('portada', () => {
+  it('el nombre se lee completo aunque el titular esté partido en dos', () => {
+    render(<Hero />);
+    expect(screen.getByRole('heading', { level: 1, name: 'David Cevallos' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Trabajemos' })).toHaveAttribute('href', '#contact');
   });
 });
 
-describe('<Certificates />', () => {
-  it('las flechas recorren el deck y el panel anuncia el certificado actual', async () => {
-    render(<Certificates />);
-    const panel = screen.getByRole('status');
-    expect(panel).toHaveTextContent(certifications[0].title);
-    await userEvent.click(screen.getByRole('button', { name: /siguiente certificado/i }));
-    expect(panel).toHaveTextContent(certifications[1].title);
-    await userEvent.click(screen.getByRole('button', { name: /certificado anterior/i }));
-    expect(panel).toHaveTextContent(certifications[0].title);
+describe('proyectos', () => {
+  it('casos, lista y Manabit cubren todos los proyectos sin repetir ninguno', () => {
+    const shown = [...cases.map((c) => c.project.id), ...otherProjects.map((p) => p.id), 'manabit'];
+    expect(new Set(shown).size).toBe(shown.length);
+    expect([...shown].sort()).toEqual(projects.map((p) => p.id).sort());
+  });
+
+  it('cada caso muestra su título y un enlace que lo nombra', () => {
+    render(<Cases />);
+    for (const c of cases) {
+      expect(screen.getByRole('heading', { level: 3, name: c.title })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: new RegExp(c.title) })).toHaveAttribute('href', c.project.demoUrl);
+    }
+  });
+
+  it('la lista muestra el resto', () => {
+    render(<MoreProjects />);
+    expect(within(screen.getByRole('list')).getAllByRole('listitem')).toHaveLength(otherProjects.length);
   });
 });
 
-describe('<Game />', () => {
-  it('no monta el iframe hasta que tocan "Jugar aquí" y entonces carga el juego', async () => {
-    render(<Game />);
-    expect(document.querySelector('iframe')).toBeNull();
-    expect(screen.getByText(game.tribute)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /jugar cuntur aquí/i }));
-    const frame = await screen.findByTitle(/cuntur/i);
-    expect(frame).toHaveAttribute('src', game.url);
+describe('sobre mí', () => {
+  it('los certificados se abren en su ficha y se cierran', async () => {
+    render(<About />);
+    await userEvent.click(screen.getByRole('button', { name: `${certifications.length} certificados` }));
+    const sheet = screen.getByRole('dialog', { name: 'Certificados' });
+    expect(within(sheet).getAllByRole('listitem')).toHaveLength(certifications.length);
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Cerrar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+});
+
+describe('contacto', () => {
+  it('el formulario pide nombre, correo y mensaje', () => {
+    render(<Contact />);
+    for (const label of ['Nombre', 'Correo', 'Mensaje']) expect(screen.getByLabelText(label)).toBeRequired();
   });
 });

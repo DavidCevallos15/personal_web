@@ -10,89 +10,83 @@ function trackErrors(page: Page) {
   return errors;
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  // Sin GPU (CI) el 3D ocupa el hilo principal: solo se enciende en los tests de Negra; el resto usa la imagen fija
+  if (!info.title.includes('Negra')) await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) { return type === 'webgl2' ? null : Reflect.apply(original, this, [type, ...rest]); } as typeof original;
+  });
   await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
 });
 
 test('carga sin errores y el hero presenta a David', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('David Cevallos');
-  await expect(page.getByRole('link', { name: /trabajemos/i })).toBeVisible();
-  await expect(page.getByRole('img', { name: 'David Cevallos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'David Cevallos' })).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Trabajemos' })).toBeInViewport();
+  await expect(page.locator('#hero').getByTestId('cat').locator('img')).toBeAttached();
   expect(errors).toEqual([]);
 });
 
-test('todas las secciones existen y el nav las enlaza', async ({ page }) => {
+test('el portón recibe con el retrato, se abre solo y deja la página libre', async ({ page }) => {
   await page.goto('/');
-  for (const id of ['manabit', 'works', 'certificates', 'stack', 'game', 'content', 'art', 'contact']) {
+  const gate = page.getByTestId('gate');
+  await expect(gate.locator('img').first()).toBeVisible();
+  await expect(gate).toHaveCount(0, { timeout: 30_000 });
+  await page.reload();
+  await expect(gate).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(gate).toHaveCount(0, { timeout: 30_000 });
+});
+
+test('el nav enlaza secciones que existen', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['works', 'manabit', 'about', 'contact']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
+    await expect(page.locator(`header a[href="#${id}"]`)).toBeVisible({ visible: test.info().project.name === 'desktop' });
   }
 });
 
-test('sin scroll horizontal', async ({ page }) => {
+test('sin scroll horizontal ni titulares cortados', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const { overflow, cut } = await page.evaluate(() => ({
+    overflow: document.documentElement.scrollWidth - window.innerWidth,
+    cut: [...document.querySelectorAll('.titular, .tejido')].filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1).map((el) => el.textContent),
+  }));
   expect(overflow).toBeLessThanOrEqual(1);
+  expect(cut).toEqual([]);
 });
 
-test('la galería sirve WebP livianos, no los PNG originales', async ({ page }) => {
-  const heavy: string[] = [];
-  page.on('response', async (r) => {
-    if (/\.(png|jpe?g)$/.test(r.url()) && !r.url().includes('favicon')) heavy.push(r.url());
-  });
-  await page.goto('/');
-  await page.locator('#art').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  const thumbs = page.locator('#art img');
-  await expect(thumbs.first()).toHaveAttribute('src', /\/media\/gallery\/.+-thumb\.webp$/);
-  // Pista duplicada para el loop infinito: el doble de las piezas visibles para lectores de pantalla
-  const pieces = await page.getByRole('button', { name: /^Ver arte IA \d+$/ }).count();
-  expect(pieces).toBeGreaterThan(0);
-  expect(await thumbs.count()).toBe(pieces * 2);
-  expect(heavy).toEqual([]);
-});
-
-test('lightbox de la galería abre y cierra con teclado', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#art').scrollIntoViewIfNeeded();
-  // El marquee se pausa con foco (teclado) o hover: abrimos con Enter como un usuario de teclado
-  const first = page.getByRole('button', { name: 'Ver arte IA 1' }).first();
-  await first.focus();
-  await page.keyboard.press('Enter');
-  const dialog = page.getByRole('dialog', { name: /arte ia ampliado/i });
-  await expect(dialog).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-});
-
-test('los videos de fondo no se descargan hasta acercarse', async ({ page, browserName }) => {
-  test.skip(browserName !== 'chromium');
-  const videos: string[] = [];
-  page.on('request', (r) => r.resourceType() === 'media' && videos.push(r.url()));
-  await page.goto('/');
+test('certificados y galería cargan solo al abrirlos y Esc los cierra', async ({ page }) => {
+  const gallery: string[] = [];
+  page.on('request', (r) => { if (r.url().includes('/media/gallery/')) gallery.push(r.url()); });
+  await page.goto('/#about');
   await page.waitForTimeout(500);
-  expect(videos.some((u) => u.includes('coding-loop'))).toBe(false);
+  expect(gallery).toEqual([]);
+  const open = page.getByRole('button', { name: 'Galería de arte con IA' });
+  await open.click();
+  await expect(page.getByRole('dialog', { name: 'Arte con IA' })).toBeVisible();
+  await expect.poll(() => gallery.length).toBeGreaterThan(0);
+  expect(gallery.every((u) => u.endsWith('-thumb.webp'))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(open).toBeFocused();
 });
 
 test('el formulario valida antes de enviar', async ({ page }) => {
   await page.goto('/#contact');
-  await page.getByRole('button', { name: /enviar mensaje/i }).click();
-  // validación nativa: el campo requerido queda inválido y no hay mensaje de éxito
+  await page.getByRole('button', { name: 'Enviar mensaje' }).click();
   expect(await page.locator('#name').evaluate((el: HTMLInputElement) => el.validity.valid)).toBe(false);
   await expect(page.getByText('Mensaje enviado')).toHaveCount(0);
 });
 
-test.describe('reduced motion', () => {
+test.describe('movimiento reducido', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
-  test('no descarga efectos de puntero y el hero queda estático', async ({ page }) => {
+  test('la frase y los casos se leen sin secciones fijadas', async ({ page }) => {
     await page.goto('/');
-    await page.mouse.wheel(0, 2000);
-    await page.waitForTimeout(400);
-    await expect(page.getByTestId('smart-cursor')).toHaveCount(0);
-    await expect(page.getByTestId('footer-trail')).toHaveCount(0);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('main .sticky.h-svh')).toHaveCount(0);
+    await expect(page.locator('section[aria-label="Mi frase"] .tejido').last()).toHaveCSS('opacity', '1');
   });
 });
 

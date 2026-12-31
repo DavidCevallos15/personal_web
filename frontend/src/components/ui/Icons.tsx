@@ -26,7 +26,7 @@ export function YoutubeIcon({ className }: IconProps) {
 }
 
 /** Isotipo geométrico oficial de Manabit Sistemas (M + bit de acento). */
-export function ManabitMark({ className, bitClassName = 'fill-accent-primary' }: IconProps & { bitClassName?: string }) {
+export function ManabitMark({ className, bitClassName = 'fill-coral' }: IconProps & { bitClassName?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <path
