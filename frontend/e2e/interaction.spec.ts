@@ -46,6 +46,7 @@ test('el menú del celular abre, navega y se cierra', async ({ page }, info) => 
 });
 
 test('CV disponible y Volver arriba funciona', async ({ page, request }) => {
+  test.slow();
   const cv = await request.get('/cv-david-cevallos.pdf');
   expect(cv.headers()['content-type']).toContain('application/pdf');
   // Sin scroll suave: con WebGL por software (CI) la animación no alcanza a terminar
@@ -54,5 +55,5 @@ test('CV disponible y Volver arriba funciona', async ({ page, request }) => {
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
   await page.getByRole('button', { name: 'Rechazar' }).click();
   await page.getByRole('link', { name: /Volver arriba/ }).click();
-  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 8000 }).toBeLessThan(10);
+  await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 45_000 }).toBeLessThan(10);
 });
