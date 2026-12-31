@@ -10,7 +10,12 @@ function trackErrors(page: Page) {
   return errors;
 }
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  // Sin GPU (CI) el 3D ocupa el hilo principal: solo se enciende en los tests de Negra; el resto usa la imagen fija
+  if (!info.title.includes('Negra')) await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) { return type === 'webgl2' ? null : Reflect.apply(original, this, [type, ...rest]); } as typeof original;
+  });
   await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
 });
 
