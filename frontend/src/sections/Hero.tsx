@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Fish, Moon, Rat, RotateCw, Sparkles, type LucideIcon } from 'lucide-react';
 import { Cat } from '@/components/Cat';
+import { READY_EVENT } from '@/components/Gate';
 import { profile } from '@/data/profile';
 import type { Act } from '@/lib/cat/cat';
 import { lettersOf, seatOn } from '@/lib/seat';
@@ -22,7 +23,10 @@ export function Hero() {
   const [fond, setFond] = useState(false);
   const [ask, setAsk] = useState<((act: Act) => void) | null>(null);
   const [doing, setDoing] = useState<Act | null>(null);
-  const onLive = useCallback((next: ((act: Act) => void) | null) => setAsk(() => next), []);
+  const onLive = useCallback((next: ((act: Act) => void) | null) => {
+    setAsk(() => next);
+    if (next) window.dispatchEvent(new Event(READY_EVENT));
+  }, []);
 
   const seat = useCallback(() => {
     const stacked = !!first.current && !!last.current && last.current.offsetTop > first.current.offsetTop + 10;

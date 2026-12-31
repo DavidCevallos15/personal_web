@@ -61,6 +61,24 @@
   html:has(dialog[open]) { overflow: hidden; }
 }
 
+/* Portón de entrada (components/Gate.tsx) */
+.gate-leaf { will-change: transform; backface-visibility: hidden; transition: transform 1.3s cubic-bezier(0.62, 0.02, 0.2, 1); }
+.gate-leaf[data-open].origin-left { transform: rotateY(104deg); }
+.gate-leaf[data-open].origin-right { transform: rotateY(-104deg); }
+.gate-shade { opacity: 0; transition: opacity 1.1s ease-in; }
+.gate-leaf[data-open] .gate-shade { opacity: 0.75; }
+.gate-wood {
+  background-color: #dcbf85;
+  background-image: radial-gradient(75% 80% at 34% 22%, rgb(255 246 220 / 0.35), transparent 60%), linear-gradient(90deg, rgb(48 26 8 / 0.55), transparent 16%, transparent 45%, rgb(48 26 8 / 0.3) 50%, transparent 55%, transparent 84%, rgb(48 26 8 / 0.55)), linear-gradient(rgb(48 26 8 / 0.1), transparent 30%, rgb(48 26 8 / 0.45)), var(--tejido, none);
+  background-size: auto, auto, auto, 44px 44px;
+}
+.gate-arch {
+  overflow: hidden;
+  border-radius: 50% 50% 6px 6px / 36% 36% 6px 6px;
+  outline: 10px solid var(--color-indigo);
+  box-shadow: 0 0 0 16px var(--color-oro), 0 0 0 19px rgb(48 26 8 / 0.5), 0 26px 60px 14px rgb(30 14 4 / 0.55);
+}
+
 /* Easter egg destroy() */
 .destroy-shake { animation: sacudida 0.12s linear 12; overflow: hidden; }
 @keyframes sacudida { 25% { transform: translate(-6px, 3px); } 75% { transform: translate(6px, -3px); } }

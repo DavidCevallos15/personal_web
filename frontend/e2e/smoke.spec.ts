@@ -23,6 +23,17 @@ test('carga sin errores y el hero presenta a David', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('el portón recibe con el retrato, se abre solo y deja la página libre', async ({ page }) => {
+  await page.goto('/');
+  const gate = page.getByTestId('gate');
+  await expect(gate.locator('img').first()).toBeVisible();
+  await expect(gate).toHaveCount(0, { timeout: 30_000 });
+  await page.reload();
+  await expect(gate).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(gate).toHaveCount(0, { timeout: 30_000 });
+});
+
 test('el nav enlaza secciones que existen', async ({ page }) => {
   await page.goto('/');
   for (const id of ['works', 'manabit', 'about', 'contact']) {

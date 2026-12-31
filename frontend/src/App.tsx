@@ -3,6 +3,7 @@
  * @project davidcevallos.me · Manabit · edición 2027
  */
 import { MotionConfig } from 'motion/react';
+import { Gate } from '@/components/Gate';
 import { EasterEggs } from '@/components/easter/EasterEggs';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 import { Navbar } from '@/components/layout/Navbar';
@@ -21,6 +22,7 @@ export default function App() {
       <a href="#works" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[3px] focus:bg-oro focus:px-4 focus:py-3 focus:font-bold focus:text-tinta">
         Saltar al contenido
       </a>
+      <Gate />
       <Navbar />
       <main>
         <Hero />

@@ -37,6 +37,7 @@ Cada caso de portada trae su propio campo, texto y botón en `src/data/cases.ts`
 - **Enlace redondo**: 48px, tinta sobre crema, flecha.
 - **Campos**: fondo blanco, borde de 2px, etiqueta visible arriba.
 - **Header**: transparente sobre el hero, crema sólido después.
+- **Portón** (`Gate`): dos hojas tejidas con el retrato en un arco. Se abre en cada carga cuando Negra está lista (entre 1,5 y 3,6 s), o antes con clic, tecla o scroll. El retrato no se retoca.
 - **Botones de Negra**: índigo translúcido, dorado mientras dura el acto; 44px mínimo. Solo aparecen cuando el 3D está vivo.
 - **Ficha** (`Sheet`): `<dialog>` a pantalla completa para certificados y galería.
 
