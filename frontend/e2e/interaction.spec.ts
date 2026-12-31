@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 test('Negra vive solo en el hero y se libera al alejarse', async ({ page }) => {
   test.slow();
   await page.goto('/');
-  await expect(page.locator('#hero canvas')).toHaveCount(1, { timeout: 60_000 });
+  await expect(page.locator('#hero canvas')).toHaveCount(2, { timeout: 60_000 }); // el nombre, quieto, y ella
   // El nombre plano deja su lugar al de 3D, pero sigue ahí para lectores de pantalla
   await expect(page.getByRole('heading', { level: 1, name: 'David Cevallos' })).toHaveCSS('opacity', '0');
   await page.evaluate(() => document.querySelector('#manabit')?.scrollIntoView({ behavior: 'instant' }));
