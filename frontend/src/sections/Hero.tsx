@@ -1,14 +1,28 @@
 import { useCallback, useRef, useState } from 'react';
+import { Fish, Moon, Rat, RotateCw, Sparkles, type LucideIcon } from 'lucide-react';
 import { Cat } from '@/components/Cat';
 import { profile } from '@/data/profile';
+import type { Act } from '@/lib/cat/cat';
 import { seatOn } from '@/lib/seat';
+import { cn } from '@/lib/utils';
 
-/** Su gato, sentado sobre su nombre. Mira el cursor o el dedo y se asusta si lo tocan. */
+const ASKS: { act: Act; label: string; hint: string; Icon: LucideIcon }[] = [
+  { act: 'comer', label: 'Pescado', hint: 'Darle pescadito', Icon: Fish },
+  { act: 'jugar', label: 'Ratón', hint: 'Soltarle un ratón', Icon: Rat },
+  { act: 'lamer', label: 'Baño', hint: 'Que se lama', Icon: Sparkles },
+  { act: 'girar', label: 'Vuelta', hint: 'Que dé la vuelta', Icon: RotateCw },
+  { act: 'dormir', label: 'Siesta', hint: 'Que se acueste', Icon: Moon },
+];
+
+/** Negra, su gata, sentada sobre su nombre. Mira el cursor o el dedo, y come, juega o duerme si se lo piden. */
 export function Hero() {
   const host = useRef<HTMLElement>(null);
   const first = useRef<HTMLSpanElement>(null);
   const last = useRef<HTMLSpanElement>(null);
   const [fond, setFond] = useState(false);
+  const [ask, setAsk] = useState<((act: Act) => void) | null>(null);
+  const [doing, setDoing] = useState<Act | null>(null);
+  const onLive = useCallback((next: ((act: Act) => void) | null) => setAsk(() => next), []);
 
   const seat = useCallback(() => {
     const stacked = !!first.current && !!last.current && last.current.offsetTop > first.current.offsetTop + 10;
@@ -22,7 +36,19 @@ export function Hero() {
         <span ref={first} aria-hidden="true" className="tejido block portrait:text-[min(41vw,23svh)] portrait:leading-[1.02]">David</span>
         <span ref={last} aria-hidden="true" className="tejido block portrait:text-[min(24.2vw,13.6svh)] portrait:leading-[1.02]">Cevallos</span>
       </h1>
-      <Cat host={host} seat={seat} fond={fond} />
+      <Cat host={host} seat={seat} fond={fond} onLive={onLive} onAct={setDoing} />
+      {ask && (
+        <div role="group" aria-label="Juega con Negra" className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[4.75rem] z-20 grid gap-1.5 [@media(max-height:699px)_and_(orientation:portrait)]:top-[4.25rem] [@media(max-height:699px)_and_(orientation:portrait)]:gap-1 landscape:right-gutter landscape:top-[min(22%,7.5rem)]">
+          {ASKS.map(({ act, label, hint, Icon }) => (
+            <button key={act} type="button" onClick={() => ask(act)} aria-label={hint} aria-pressed={doing === act}
+              className={cn('flex min-h-11 min-w-11 [@media(max-height:639px)_and_(orientation:portrait)]:min-h-10 cursor-pointer flex-col items-center justify-center gap-0.5 rounded-[3px] px-1.5 py-1 text-[0.8125rem] font-semibold leading-none transition-[background-color,color,transform] duration-150 active:scale-95 landscape:flex-row landscape:justify-start landscape:gap-2.5 landscape:px-3.5 landscape:text-[0.9375rem]',
+                doing === act ? 'bg-oro text-tinta' : 'bg-indigo/70 text-crema hover:bg-crema hover:text-tinta')}>
+              <Icon className="size-5" aria-hidden="true" />
+              <span className="[@media(max-height:639px)_and_(orientation:portrait)]:hidden">{label}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className="absolute inset-x-gutter bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-20 grid grid-cols-[1fr_auto] items-center gap-5 landscape:right-auto landscape:bottom-auto landscape:top-[min(30%,calc(100%-12.8vw-var(--spacing-gutter)*0.55-17rem))] landscape:block landscape:w-[min(30vw,24rem)]">
         <p className="font-medium leading-snug landscape:text-[clamp(1.1rem,1.75vw,1.7rem)]">
           Ingeniero en TI y desarrollador <span className="whitespace-nowrap">Full-Stack</span> en Manabí, Ecuador.

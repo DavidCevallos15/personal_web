@@ -57,3 +57,14 @@ test('CV disponible y Volver arriba funciona', async ({ page, request }) => {
   await page.getByRole('link', { name: /Volver arriba/ }).click();
   await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 45_000 }).toBeLessThan(10);
 });
+
+test('Negra come y suelta el botón al pulsarlo otra vez', async ({ page }) => {
+  test.slow();
+  await page.goto('/');
+  const fish = page.getByRole('button', { name: 'Darle pescadito' });
+  await expect(fish).toBeVisible({ timeout: 45_000 });
+  await fish.click();
+  await expect(fish).toHaveAttribute('aria-pressed', 'true', { timeout: 20_000 });
+  await fish.click();
+  await expect(fish).toHaveAttribute('aria-pressed', 'false', { timeout: 20_000 });
+});

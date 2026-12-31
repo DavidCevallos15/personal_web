@@ -87,7 +87,7 @@ export function Contact() {
       </div>
 
       <footer className="relative z-20 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 px-gutter pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-12 lg:pt-6">
-        <p>© {new Date().getFullYear()} {profile.name}. Hecho en Manabí, Ecuador.</p>
+        <p>© {Math.max(2027, new Date().getFullYear())} {profile.name}. Hecho en Manabí, Ecuador.</p>
         <nav aria-label="Enlaces del footer" className="flex flex-wrap items-center gap-x-6">
           <a href={profile.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid size-11 place-items-center"><GithubIcon className="size-5" /></a>
           <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid size-11 place-items-center"><LinkedinIcon className="size-5" /></a>

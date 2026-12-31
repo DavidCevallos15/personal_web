@@ -21,9 +21,9 @@ frontend/
 ├── scripts/              ← Pipelines: media, certificaciones, YouTube (+ tests)
 ├── src/
 │   ├── sections/         ← Hero, Cases, MoreProjects, Manabit, About, Contact
-│   ├── components/       ← Cat (gato 3D), motion/ (ScrollWords, StickyStack3D, Reveal), ui/, layout/, easter/
+│   ├── components/       ← Cat (Negra en 3D), motion/ (ScrollWords, StickyStack3D, Reveal), ui/, layout/, easter/
 │   ├── data/             ← profile, projects, cases (los 4 casos de portada), manabit, content + generated/*.json
-│   └── lib/              ← cat/ (motor WebGL2 y modelo del gato), media, motion tokens, contact (Web3Forms)
+│   └── lib/              ← cat/ (motor WebGL2, modelo y actos de la gata), media, motion tokens, contact (Web3Forms)
 ├── e2e/                  ← Tests Playwright
 └── vercel.json           ← CSP, cabeceras de seguridad y caché
 ```
@@ -60,4 +60,4 @@ npm run lint
 
 ## Easter eggs
 
-`LOG` en el teclado · `destroy()` en la consola · tocar al gato · Konami code.
+`LOG` en el teclado · `destroy()` en la consola · tocar a la gata · Konami code.

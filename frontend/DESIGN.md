@@ -4,7 +4,7 @@ Reference: Figma (ritmo por bloques de color, escala de espaciado, radios), Nike
 
 ## 1. Visual Theme & Atmosphere
 
-Una secuencia de campos de color a sangre, uno por sección, con titulares gigantes. El protagonista es el gato de David: un modelo 3D con pelaje que se sienta sobre su nombre. La firma local es el tejido de paja toquilla dentro de las letras grandes. Un solo tema, sin modo claro/oscuro.
+Una secuencia de campos de color a sangre, uno por sección, con titulares gigantes. La protagonista es Negra, la gata de David: un modelo 3D con pelaje, collar rojo y placa dorada en forma de pescado, que se sienta sobre su nombre y come, juega, se lame, gira o duerme cuando se lo piden. La firma local es el tejido de paja toquilla dentro de las letras grandes. Un solo tema, sin modo claro/oscuro.
 
 ## 2. Color Palette & Roles
 
@@ -37,6 +37,7 @@ Cada caso de portada trae su propio campo, texto y botón en `src/data/cases.ts`
 - **Enlace redondo**: 48px, tinta sobre crema, flecha.
 - **Campos**: fondo blanco, borde de 2px, etiqueta visible arriba.
 - **Header**: transparente sobre el hero, crema sólido después.
+- **Botones de Negra**: índigo translúcido, dorado mientras dura el acto; 44px mínimo. Solo aparecen cuando el 3D está vivo.
 - **Ficha** (`Sheet`): `<dialog>` a pantalla completa para certificados y galería.
 
 ## 5. Layout Principles
@@ -45,18 +46,18 @@ Espaciado 4, 8, 12, 16, 24, 32, 48, 96. Margen lateral `gutter` (20 a 64px) y ve
 
 ## 6. Depth & Elevation
 
-La profundidad la dan el gato y las tarjetas que se hunden en 3D. Sombra solo bajo las capturas de los casos y el aviso de cookies.
+La profundidad la dan la gata y las tarjetas que se hunden en 3D. Sombra solo bajo las capturas de los casos y el aviso de cookies.
 
 ## 7. Do's and Don'ts
 
-- Sí: medir las letras reales para sentar al gato (`lib/seat.ts`). No: fijar píxeles.
+- Sí: medir las letras reales para sentar a la gata (`lib/seat.ts`). No: fijar píxeles.
 - Sí: un campo de color por sección. No: degradados decorativos fuera del azul.
 - Sí: máximo dos secciones fijadas al scroll. No: sumar más efectos de scroll.
 - No: verde con amarillo en la misma sección, ni una cara de David generada o retocada.
 
 ## 8. Responsive Behavior
 
-En vertical el nombre va en dos líneas y el gato se sienta en DAVID; en horizontal, en una línea y sobre CEVALLOS. La cinta de demos se mueve sola en escritorio y es scroll nativo en móvil. Con movimiento reducido no hay secciones fijadas, cinta ni entradas. Sin WebGL queda la imagen del gato.
+En vertical el nombre va en dos líneas y la gata se sienta en DAVID; en horizontal, en una línea y sobre CEVALLOS. La cinta de demos se mueve sola en escritorio y es scroll nativo en móvil. Con movimiento reducido no hay secciones fijadas, cinta ni entradas. Sin WebGL queda la imagen de la gata.
 
 ## 9. Agent Prompt Guide
 

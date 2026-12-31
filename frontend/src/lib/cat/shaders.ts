@@ -7,21 +7,47 @@ uniform vec2 uEars;    // cuánto se echan atrás, izquierda y derecha
 uniform float uBreath;
 uniform float uBody;   // giro del cuerpo entero
 uniform vec4 uView;    // centro x, centro y, medio ancho, medio alto
+uniform float uCrouch; // 0 sentada, 1 echada
+uniform vec3 uPawL;    // pata delantera: hombro, codo, hacia afuera
+uniform vec3 uPawR;
+uniform vec3 uMove;    // salto y desplazamiento
+const float FLOOR = -0.945;
 const vec3 NECK = vec3(0.0, 0.26, 0.30);
 mat3 ry(float a) { float c = cos(a), s = sin(a); return mat3(c, 0, -s, 0, 1, 0, s, 0, c); }
 mat3 rx(float a) { float c = cos(a), s = sin(a); return mat3(1, 0, 0, 0, c, s, 0, -s, c); }
 mat3 rz(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0, -s, c, 0, 0, 0, 1); }
+// Al echarse, el torso baja hacia el suelo y el pecho se adelanta; la cabeza no se deforma
+vec3 sink(vec3 p) {
+  float h = max(p.y - FLOOR, 0.0);
+  p.xz *= 1.0 + 0.10 * uCrouch * smoothstep(0.0, 0.3, h) * (1.0 - smoothstep(0.6, 1.2, h));
+  // La cadera casi no se aplasta: baja el pecho, no el trasero
+  float hip = (1.0 - smoothstep(-0.25, 0.40, p.z)) * (1.0 - smoothstep(-0.70, 0.25, p.y));
+  p.y -= h * mix(0.52, 0.30, hip) * uCrouch;
+  p.z += uCrouch * 0.20 * smoothstep(0.0, 1.1, h);
+  return p;
+}
 vec3 pose(vec3 p, vec3 rest, float head, out mat3 frame) {
   float side = rest.x < 0.0 ? uEars.x : uEars.y;
   float ear = smoothstep(0.72, 0.92, rest.y) * smoothstep(0.08, 0.15, abs(rest.x));
   p += vec3(sign(rest.x) * 0.05, -0.035, -0.07) * side * ear;
   p.xz += normalize(rest.xz + 1e-4) * uBreath * 0.010 * smoothstep(-0.6, -0.1, rest.y) * (1.0 - head);
   mat3 turn = ry(uHead.x * head) * rx(uHead.y * head) * rz(uHead.z * head);
-  p = NECK + turn * (p - NECK);
+  vec3 drop = sink(NECK) - NECK;
+  // Patas delanteras: sueltas del torso por debajo del pecho, se doblan en hombro y codo
+  float leg = (1.0 - smoothstep(-0.44, -0.20, rest.y)) * smoothstep(0.16, 0.22, rest.z)
+    * max(smoothstep(0.02, 0.08, abs(rest.x)), 1.0 - smoothstep(-0.60, -0.52, rest.y));
+  if (leg > 0.0) {
+    vec3 paw = rest.x < 0.0 ? uPawL : uPawR, shoulder = vec3(sign(rest.x) * 0.19, -0.30, 0.36), elbow = vec3(sign(rest.x) * 0.17, -0.60, 0.40);
+    mat3 fore = rx(-paw.y * (1.0 - smoothstep(-0.72, -0.52, rest.y)));
+    mat3 arm = rz(paw.z * sign(rest.x) * leg) * rx(-paw.x * leg);
+    vec3 q = shoulder + arm * (elbow + fore * (p - elbow) - shoulder);
+    p = mix(sink(p), q - shoulder + sink(shoulder), leg);
+    turn = arm * fore;
+  } else p = mix(sink(p), NECK + turn * (p - NECK) + drop, head);
   p.y += uBreath * 0.004 * head;
   mat3 body = ry(uBody);
   frame = body * turn;
-  return body * p;
+  return body * p + uMove;
 }
 const float CAMERA = 9.0;
 vec4 project(vec3 p) {
@@ -182,17 +208,19 @@ precision highp float;
 layout(location = 0) in vec2 at; // avance 0..1, ángulo
 ${POSE}
 uniform float uShells;
-uniform vec4 uTail; // fase, amplitud, curva de la punta, reservado
+uniform vec4 uTail; // fase, amplitud, curva de la punta, recogida alrededor del cuerpo
 out vec3 vRest; out vec3 vNormal; out vec3 vComb; out float vH; out float vT;
 vec3 spine(float t) {
   vec3 a = vec3(0.335, -0.835, -0.34), b = vec3(0.440, -0.800, 0.02), c = vec3(0.500, -0.835, 0.27);
   if (t < 0.30) { float u = t / 0.30; return mix(mix(a, b, u), mix(b, c, u), u); }
-  float u = (t - 0.30) / 0.70, l = u * 0.74;
+  float u = (t - 0.30) / 0.70, l = u * 0.74, ring = 0.50 + u * 1.75;
+  vec3 wrapped = vec3(cos(ring) * 0.57, FLOOR + 0.095 + 0.03 * sin(uTail.x + u * 2.0) * u, sin(ring) * 0.60);
   float swing = sin(uTail.x - u * 1.3) * uTail.y * u * u;
   float curl = uTail.z * u * u * u;
   // Pasa el borde de la letra con una curva y cae por su peso
   float over = 1.0 - exp(-u * 6.0);
-  return c + vec3(swing + curl * 0.27, -l * over + 0.045 * sin(min(u * 7.0, 3.1416)) + curl * 0.20, 0.10 * over + curl * 0.04);
+  vec3 hanging = c + vec3(swing + curl * 0.27, -l * over + 0.045 * sin(min(u * 7.0, 3.1416)) + curl * 0.20, 0.10 * over + curl * 0.04);
+  return mix(hanging, mix(c, wrapped, smoothstep(0.0, 0.18, u)), uTail.w);
 }
 void main() {
   float t = at.x, h = float(gl_InstanceID) / uShells;
@@ -253,5 +281,69 @@ out vec4 color;
 void main() {
   float a = (1.0 - vSide * vSide * 0.6) * mix(0.95, 0.40, vT) * mix(0.9, 1.0, vTone);
   color = vec4(mix(vec3(0.075, 0.062, 0.060), vec3(0.97, 0.96, 0.94), vTone) * a, a);
+}
+`;
+
+// Collar, placa, ratón, pescado y lengua: mallas simples con la misma luz de la gata
+export const propVert = `#version 300 es
+precision highp float;
+layout(location = 0) in vec3 position;
+layout(location = 1) in vec3 normal;
+layout(location = 2) in vec3 tint;
+layout(location = 3) in float extra;  // collar: cuánto sigue a la cabeza; pescado: 1 si es carne
+${POSE}
+uniform mat4 uModel;
+uniform vec4 uHold;    // punto del cuerpo del que cuelga y cuánto sigue a la cabeza
+uniform float uAttach; // 0 suelto en el mundo, 1 pegado al cuello, 2 colgado de uHold
+uniform float uShells;
+uniform float uPile;   // largo del pelo del ratón
+out vec3 vAt; out vec3 vNormal; out vec3 vTint; out float vExtra; out float vH;
+void main() {
+  vH = float(gl_InstanceID) / max(uShells, 1.0);
+  vec3 p = (uModel * vec4(position + normal * uPile * vH * extra, 1.0)).xyz;
+  mat3 frame = mat3(1.0), spin = mat3(uModel);
+  if (uAttach > 1.5) { vec3 hold = pose(uHold.xyz, uHold.xyz, uHold.w, frame); p = hold + frame * p; }
+  else if (uAttach > 0.5) p = pose(p, vec3(0.0, 0.3, 0.0), extra, frame);
+  vAt = position; vNormal = frame * spin * normal; vTint = tint; vExtra = extra;
+  gl_Position = project(p);
+}
+`;
+export const propFrag = `#version 300 es
+${LIGHT}
+in vec3 vAt; in vec3 vNormal; in vec3 vTint; in float vExtra; in float vH;
+uniform int uKind;     // 0 liso, 1 placa, 2 ratón, 3 pescado
+uniform float uGloss;
+uniform float uEaten;
+uniform sampler2D uTag;
+out vec4 color;
+void main() {
+  vec3 n = normalize(vNormal), albedo = vTint; float a = 1.0, gloss = uGloss, depth = 1.0;
+  if (uKind == 1) {
+    vec4 t = texture(uTag, vec2(vAt.x / 0.46 + 0.5, 0.5 - vAt.y / 0.23));
+    if (t.a < 0.5) discard;
+    albedo = pow(t.rgb, vec3(2.2));
+    if (n.z < 0.0) n = -n;
+  } else if (uKind == 2 && vExtra > 0.0) {
+    float tuft = noise(vAt * 300.0) * 0.6 + noise(vAt * 95.0) * 0.5;
+    if (vH > 0.0) { a = smoothstep(0.0, 0.2, tuft - vH); if (a < 0.12) discard; }
+    depth = mix(0.55, 1.1, vH) * (0.75 + 0.4 * tuft);
+  } else if (uKind == 3 && vExtra > 0.1) {
+    // A mordiscos: la carne se va desde la cola y queda el espinazo
+    float bite = -0.17 + uEaten * 0.29 + (noise(vAt * 60.0) - 0.5) * 0.05 + abs(sin(vAt.y * 45.0)) * 0.018;
+    bool gone = uEaten > 0.01 && vAt.x < bite;
+    if (gone == (vExtra > 0.5)) discard; // el hueso solo existe donde falta carne
+    if (vExtra > 0.5) {
+    vec2 g = vec2(vAt.x * 46.0, vAt.y * 52.0); g.x += 0.5 * mod(floor(g.y), 2.0);
+    float scale = length(fract(g) - vec2(0.62, 0.5));
+    float back = smoothstep(-0.02, 0.05, vAt.y);
+    albedo = mix(vec3(0.80, 0.84, 0.86), vec3(0.055, 0.16, 0.27), back) * mix(1.0, 0.62, smoothstep(0.30, 0.62, scale) * step(vAt.x, 0.10));
+    }
+  }
+  float key = clamp(dot(n, KEY) * 0.75 + 0.25, 0.0, 1.0);
+  vec3 c = albedo * (vec3(2.6, 2.4, 2.15) * key + mix(vec3(0.46, 0.40, 0.34), uSky, 0.5 + 0.5 * n.y) * 1.1) * depth;
+  vec3 shine = uKind == 1 ? albedo * 3.0 : vec3(1.0);
+  c += shine * gloss * (pow(max(dot(n, normalize(KEY + VIEW)), 0.0), 42.0) * 1.6 + pow(max(dot(n, normalize(vec3(0.2, 0.9, 0.7) + VIEW)), 0.0), 14.0) * 0.18);
+  c += uGlow * max(dot(n, RIM), 0.0) * pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0) * 0.25;
+  color = vec4(film(c) * a, a);
 }
 `;

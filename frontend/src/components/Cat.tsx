@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react';
-import type { CatHandle, Seat } from '@/lib/cat/cat';
+import type { Act, CatHandle, Seat } from '@/lib/cat/cat';
 import poster from '@/lib/cat/poster.webp';
 
 /** Lo que ocupa el lienzo en unidades del modelo (igual que BOX en lib/cat/cat.ts). */
@@ -11,18 +11,23 @@ interface Props {
   seat: () => Seat;
   /** true: ojos entrecerrados (p. ej. al pasar por el botón de contacto). */
   fond?: boolean;
+  /** Recibe la función para pedirle cosas cuando está viva; null si solo queda la imagen. */
+  onLive?: (ask: ((act: Act) => void) | null) => void;
+  onAct?: (act: Act | null) => void;
 }
 
 /**
- * El gato en 3D. Se monta solo cuando su sección está cerca y se libera al alejarse, así nunca hay
+ * Negra en 3D. Se monta solo cuando su sección está cerca y se libera al alejarse, así nunca hay
  * dos escenas vivas. Mientras carga, o si no hay WebGL, queda la imagen del mismo modelo.
  */
-export function Cat({ host, seat, fond = false }: Props) {
+export function Cat({ host, seat, fond = false, onLive, onAct }: Props) {
   const slot = useRef<HTMLDivElement>(null);
   const image = useRef<HTMLImageElement>(null);
   const handle = useRef<CatHandle | null>(null);
   const seatRef = useRef(seat);
   const fondRef = useRef(fond);
+  const calls = useRef({ onLive, onAct });
+  useEffect(() => { calls.current = { onLive, onAct }; }, [onLive, onAct]);
   useEffect(() => { seatRef.current = seat; }, [seat]);
   useEffect(() => { fondRef.current = fond; handle.current?.fond(fond); }, [fond]);
 
@@ -39,6 +44,7 @@ export function Cat({ host, seat, fond = false }: Props) {
     };
     const unmount = () => {
       turn += 1;
+      if (handle.current) { calls.current.onAct?.(null); calls.current.onLive?.(null); }
       handle.current?.dispose();
       handle.current = null;
       box.replaceChildren();
@@ -47,23 +53,25 @@ export function Cat({ host, seat, fond = false }: Props) {
     const mount = async () => {
       const mine = (turn += 1);
       const canvas = document.createElement('canvas');
-      canvas.className = 'absolute cursor-pointer touch-pan-y';
+      canvas.className = 'absolute max-w-none touch-pan-y';
       try {
         const { mountCat } = await import('@/lib/cat/cat');
         await document.fonts?.load("100px 'Anton'").catch(() => undefined);
         if (!alive || !near || mine !== turn) return;
         const cat = await mountCat(el, canvas, {
           seat: place,
+          onAct: (act) => calls.current.onAct?.(act),
           // iOS quita la GPU a las pestañas en segundo plano: se vuelve a montar al regresar
           onLost: () => { unmount(); losses += 1; if (losses < 4) window.setTimeout(() => { if (alive && near && !document.hidden) void mount(); }, 600); },
         });
         if (!alive || !near || mine !== turn) { cat.dispose(); return; }
         handle.current = cat;
         cat.fond(fondRef.current);
+        calls.current.onLive?.(cat.act);
         box.replaceChildren(canvas);
         img.style.opacity = '0';
       } catch (error) {
-        console.info('El gato queda en imagen fija:', error);
+        console.info('La gata queda en imagen fija:', error);
       }
     };
     const seen = new IntersectionObserver(([entry]) => {
