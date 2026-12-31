@@ -33,22 +33,6 @@ export interface YouTubeData {
 }
 export const youtube = youtubeJson as YouTubeData;
 
-// ── Videos con avatar IA (HeyGen) ──
-export interface AvatarVideo {
-  id: string;
-  embed: string;
-  title: string;
-  label: string;
-  local?: { src: string; poster: string };
-  production?: string;
-}
-export const avatarVideos: AvatarVideo[] = [
-  { id: 'jovenes', embed: '/media/video/jovenes-en-accion.mp4', title: 'Jóvenes en acción', label: 'Jóvenes', local: { src: '/media/video/jovenes-en-accion.mp4', poster: '/media/video/jovenes-en-accion-poster.webp' }, production: 'Una pieza narrativa con mi avatar, producida con IA. Dale play para verla con sonido.' },
-  { id: 'hg-1', embed: 'https://app.heygen.com/embeds/b4aee93789934050a35f881a3a30c050', title: 'Presentación con avatar IA', label: 'Presentación' },
-  { id: 'hg-2', embed: 'https://app.heygen.com/embeds/47998df8222f450ba2ee77ab21569cec', title: 'Contenido con avatar IA', label: 'Contenido' },
-  { id: 'hg-3', embed: 'https://app.heygen.com/embeds/234440781f464f5ba1507e9a25d1753a', title: 'Showcase con avatar IA', label: 'Showcase' },
-];
-
 // ── Stack ──
 export interface TechGroup {
   title: string;
@@ -93,10 +77,8 @@ export interface SectionLink {
   label: string;
 }
 export const navLinks: SectionLink[] = [
-  { id: 'manabit', label: 'Manabit' },
   { id: 'works', label: 'Proyectos' },
-  { id: 'game', label: 'Juego' },
-  { id: 'certificates', label: 'Certificaciones' },
-  { id: 'content', label: 'Contenido' },
+  { id: 'manabit', label: 'Manabit' },
+  { id: 'about', label: 'Sobre mí' },
   { id: 'contact', label: 'Contacto' },
 ];

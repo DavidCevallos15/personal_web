@@ -1,235 +1,71 @@
-/* ── davidcevallos.me · Manabit — Design System ───────────────────────────────
-   Tipografía: Anton (display/póster) · Bricolage Grotesque (texto) · JetBrains Mono (código)
-   Fuentes self-hosted vía @fontsource: sin request a Google, sin bloqueo de render.
-   ─────────────────────────────────────────────────────────────────────────── */
-@import '@fontsource/anton/400.css';
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/jetbrains-mono/wght.css';
-
 @import 'tailwindcss';
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource-variable/archivo/wght.css';
 
-/* Paleta "Mercurio Digital": obsidiana + oro + cian. Modo oscuro por defecto. */
-:root {
-  --bg-main: #0b0f19;
-  --bg-void: #0f1320;
-  --bg-card: #161b2a;
-  --text-primary: #f4f6fc;
-  --text-secondary: #94a3b8;
-  --text-secondary-subtle: #939daf;
-  --accent-gemini: #e2b65c;
-  --accent-gemini-rgb: 226, 182, 92;
-  --accent-cyber: #00b4d8;
-  --border-color: #242c42;
-  --poster-ink: #f4f6fc;
-}
-
-[data-theme='light'] {
-  --bg-main: #f4f1ea;
-  --bg-void: #ece7dc;
-  --bg-card: #ffffff;
-  --text-primary: #0b0f19;
-  --text-secondary: #4f5b70;
-  --text-secondary-subtle: #596579;
-  --accent-gemini: #b8862b;
-  --accent-gemini-rgb: 184, 134, 43;
-  --accent-cyber: #0077b6;
-  --border-color: #ddd6c8;
-  --poster-ink: #0b0f19;
-}
-
+/* Sistema en DESIGN.md: campos de color a sangre, Anton enorme, un solo acento dorado. */
 @theme {
-  --font-sans: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-display: 'Anton', 'Bricolage Grotesque Variable', Impact, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
 
-  --color-obsidian: var(--bg-main);
-  --color-void: var(--bg-void);
-  --color-surface: var(--bg-card);
-  --color-border: var(--border-color);
-  --color-accent-primary: var(--accent-gemini);
-  --color-accent-electric: var(--accent-cyber);
-  --color-accent-green: #34d399;
-  --color-text-primary: var(--text-primary);
-  --color-text-muted: var(--text-secondary);
-  --color-text-subtle: var(--text-secondary-subtle);
-  --color-poster: var(--poster-ink);
+  --color-azul: #4b57c6;
+  --color-indigo: #1b1f52;
+  --color-crema: #fbf3dc;
+  --color-oro: #f7c14e;
+  --color-tinta: #14163a;
+  --color-coral: #d4573f;
+  --color-manabit: #282b4a;
+  --color-vainilla: #eeebda;
 
-  /* Motion tokens: un easing por intención (ver src/lib/motion.ts) */
   --ease-feedback: cubic-bezier(0.3, 0.08, 0.18, 1);
   --ease-interactive: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-disclosure: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-reveal: cubic-bezier(0.32, 0.04, 0.18, 1);
 
-  --animate-spin-slow: spin 18s linear infinite;
-  --animate-strip: strip 30s linear infinite;
-  --animate-glow: glow-pulse 8s ease-in-out infinite;
+  --spacing-gutter: max(clamp(1.25rem, 4vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --spacing-section: clamp(4.5rem, 9vw, 9rem);
 
-  @keyframes strip {
-    to { transform: translateX(-50%); }
-  }
-  @keyframes glow-pulse {
-    0%, 100% { opacity: 0.55; transform: scale(1); }
-    50% { opacity: 0.8; transform: scale(1.04); }
-  }
+  --animate-cinta: cinta 60s linear infinite;
+  @keyframes cinta { to { transform: translateX(-50%); } }
 }
 
-@utility motion-micro {
-  transition-duration: 160ms;
-  transition-timing-function: var(--ease-feedback);
+@utility tejido {
+  /* Paja toquilla dibujada una vez en lib/weave.ts */
+  color: transparent;
+  background-clip: text;
+  background-image: var(--tejido, linear-gradient(#f3e4bd, #f3e4bd));
+  background-size: max(9px, 0.067em) max(9px, 0.067em);
 }
-@utility motion-interactive {
-  transition-duration: 240ms;
-  transition-timing-function: var(--ease-interactive);
+@utility titular {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+@utility boton {
+  display: inline-flex;
+  min-height: 3rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 3px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  transition: background-color 160ms var(--ease-feedback), color 160ms var(--ease-feedback), transform 160ms var(--ease-feedback);
+  &:active { transform: scale(0.97); }
 }
 
 @layer base {
-  ::selection { color: #0b0f19; background: var(--accent-gemini); }
-  input, textarea { caret-color: var(--accent-gemini); }
-  html { scrollbar-color: var(--accent-gemini) var(--bg-main); }
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-  body {
-    background-color: var(--color-obsidian);
-    color: var(--color-text-primary);
-    font-family: var(--font-sans);
-    overflow-x: clip;
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-accent-primary);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; color-scheme: light; background: var(--color-azul); }
+  body { background: var(--color-azul); color: var(--color-crema); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  ::selection { background: var(--color-oro); color: var(--color-tinta); }
+  html:has(dialog[open]) { overflow: hidden; }
 }
 
-/* Cursor native remains the default; only a mounted, active leaf hides it. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html[data-cursor-on]:not([data-cursor-native]), html[data-cursor-on]:not([data-cursor-native]) * { cursor: none !important; }
-}
-.cursor-position { position: absolute; top: 0; left: 0; }
-.cursor-ring { position: absolute; inset: -17px; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--color-text-primary) 50%, transparent); border-radius: 50%; }
-.cursor-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; background: var(--color-accent-primary); border-radius: 50%; }
-.cursor-label { position: absolute; width: 74px; left: -37px; top: -7px; text-align: center; font-family: var(--font-mono); font-size: 10px; color: #0b0f19; }
-.cursor-paw, .cursor-stamp { width: 38px; height: 38px; color: var(--color-accent-primary); }
-.cursor-paw { position: absolute; left: -19px; top: -19px; filter: drop-shadow(0 2px 2px #0b0f1930); }
-.cursor-stamp { position: absolute; margin: -19px; color: #8a6227; }
-.hero-letter-accent { opacity: var(--near, 0); transition: opacity 600ms var(--ease-disclosure); }
-.hero-letter[style*="--near: 1"] .hero-letter-accent { transition-duration: 120ms; }
-/* Manabit: la gata a fondo completo en escritorio (en móvil el video va arriba y el texto debajo).
-   Velo concentrado abajo a la izquierda: deja ver la cabeza de la gata y la laptop. */
-@media (min-width: 768px) {
-  .manabit-scrim {
-    background:
-      linear-gradient(to bottom, transparent 50%, color-mix(in oklab, var(--bg-void) 78%, transparent) 74%, var(--bg-void) 100%);
-  }
-  /* Halo pegado al bloque de texto: legible sin tapar la cabeza de la gata */
-  .manabit-copy::before {
-    content: ''; position: absolute; inset: -18% -22% -22% -40%; z-index: -1; pointer-events: none;
-    background: radial-gradient(closest-side, color-mix(in oklab, var(--bg-void) 92%, transparent) 0%, color-mix(in oklab, var(--bg-void) 78%, transparent) 60%, transparent 100%);
-  }
-}
-.contact-footer { background: var(--accent-gemini); color: #0b0f19; }
-.contact-footer :focus-visible { outline-color: #0b0f19; }
-.footer-video { mix-blend-mode: multiply; opacity: .45; filter: grayscale(1) brightness(1.25) contrast(1.4); -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 60% 55% at 50% 45%, #000 55%, transparent 100%); }
-.footer-video-fade { background: linear-gradient(to bottom, var(--accent-gemini) 0%, transparent 35%, transparent 70%, var(--accent-gemini) 100%); }
-.contact-form { --color-obsidian: #0b0f19; --color-surface: #161b2a; --color-text-primary: #f4f6fc; --color-text-muted: #b7c0d1; --color-text-subtle: #b7c0d1; --color-border: #45516a; --color-accent-primary: #e2b65c; color: #f4f6fc; }
-.contact-form :focus-visible { outline-color: #e2b65c; }
-.footer-wordmark { padding: 28px 0 20px; font-size: clamp(3.6rem, 20.5vw, 20.5rem); }
-/* Las letras gigantes desbordan su caja hacia arriba: no deben tapar "Volver arriba" */
-.footer-wordmark > p { pointer-events: none; }
-.footer-link { position: relative; text-underline-offset: 4px; }
-.footer-link::after { content: ''; position: absolute; inset: auto 0 -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-interactive); }
-.footer-link:hover::after, .footer-link:focus-visible::after { transform: scaleX(1); }
-@media (min-width: 640px) {
-  .contact-footer { padding-bottom: 36px; }
-}
+/* Easter egg destroy() */
+.destroy-shake { animation: sacudida 0.12s linear 12; overflow: hidden; }
+@keyframes sacudida { 25% { transform: translate(-6px, 3px); } 75% { transform: translate(6px, -3px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-letter-accent { opacity: 0; }
-  .cursor-position, .cursor-stamp { display: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-
-@layer utilities {
-  .text-balance { text-wrap: balance; }
-  .text-pretty { text-wrap: pretty; }
-  .container-lg { max-width: 1400px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
-  .glass-nav {
-    background: color-mix(in oklab, var(--color-obsidian) 90%, transparent);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 70%, transparent);
-  }
-  /* Tira de "perforaciones" tipo película (detrás del avatar del hero) */
-  .film-strip {
-    background-image: radial-gradient(ellipse 7px 4px at center, color-mix(in oklab, var(--color-poster) 75%, transparent) 98%, transparent 100%);
-    background-size: 28px 100%;
-  }
-  .no-scrollbar { scrollbar-width: none; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-}
-
-/* ── Easter egg: glitch del avatar (5 clics) ───────────────────────────────── */
-@keyframes glitch-shift {
-  0%, 100% { transform: translate(0, 0); filter: hue-rotate(0deg) saturate(1); }
-  20% { transform: translate(-3px, 1px); filter: hue-rotate(90deg) saturate(3); }
-  40% { transform: translate(3px, -1px); filter: hue-rotate(180deg) saturate(2); }
-  60% { transform: translate(-4px, 0); filter: hue-rotate(240deg) saturate(5); }
-  80% { transform: translate(1px, 2px); filter: hue-rotate(300deg) saturate(4); }
-}
-@keyframes glitch-clip-r {
-  0%, 100% { clip-path: inset(0 0 92% 0); transform: translateX(3px); }
-  50% { clip-path: inset(60% 0 20% 0); transform: translateX(4px); }
-}
-@keyframes glitch-clip-b {
-  0%, 100% { clip-path: inset(80% 0 5% 0); transform: translateX(-4px); }
-  50% { clip-path: inset(50% 0 35% 0); transform: translateX(-3px); }
-}
-.glitch-active { animation: glitch-shift 0.08s steps(1) infinite; }
-.glitch-active::before,
-.glitch-active::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-}
-.glitch-active::before { background: rgba(255, 0, 80, 0.15); animation: glitch-clip-r 0.12s steps(1) infinite; }
-.glitch-active::after { background: rgba(0, 200, 255, 0.12); animation: glitch-clip-b 0.1s steps(1) infinite; }
-
-/* ── Easter egg: terminal (LOG) ────────────────────────────────────────────── */
-@keyframes terminal-blink { 50% { opacity: 0; } }
-.terminal-cursor::after {
-  content: '█';
-  animation: terminal-blink 1s step-start infinite;
-  color: var(--color-accent-electric);
-}
-@keyframes scanline { from { top: -10%; } to { top: 110%; } }
-.terminal-scanline {
-  position: absolute;
-  inset-inline: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.15), transparent);
-  animation: scanline 4s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ── Easter egg: destroy() ─────────────────────────────────────────────────── */
-@keyframes shake-destroy {
-  0%, 100% { transform: translateX(0); }
-  25%, 75% { transform: translateX(-3px) rotate(-0.5deg); }
-  50% { transform: translateX(3px) rotate(0.5deg); }
-}
-.destroy-shake { animation: shake-destroy 0.3s ease-in-out 2; }
-
-/* Cuntur en pantalla completa: sin bordes redondeados ni marco */
-.game-frame:fullscreen { border: 0; border-radius: 0; }
