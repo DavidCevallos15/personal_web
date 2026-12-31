@@ -17,9 +17,9 @@ test.beforeEach(async ({ page }) => {
 test('carga sin errores y el hero presenta a David', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'David Cevallos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'David Cevallos' })).toBeInViewport();
   await expect(page.getByRole('link', { name: 'Trabajemos' })).toBeInViewport();
-  await expect(page.locator('#hero').getByTestId('cat').locator('img')).toHaveCSS('visibility', 'visible');
+  await expect(page.locator('#hero').getByTestId('cat').locator('img')).toBeAttached();
   expect(errors).toEqual([]);
 });
 

@@ -1,23 +1,34 @@
 import mapUrl from './map.webp';
 import skinUrl from './skin.webp';
+import { extrude, type Letter } from './letters';
 import * as P from './props';
 import * as G from './shaders';
 
 export interface CatAssets { bin: ArrayBuffer; map: HTMLImageElement; skin: HTMLImageElement }
 export interface CatFrame {
   head: [number, number, number]; ears: [number, number]; gaze: [number, number]; lids: [number, number];
-  view: [number, number, number, number]; tail: [number, number, number, number]; sky: [number, number, number]; glow: [number, number, number];
+  view: View; eye: [number, number]; sky: [number, number, number]; glow: [number, number, number];
   body: number; breath: number; pupil: number; twitch: number; shells: number;
-  crouch: number; paws: [Triple, Triple]; move: Triple;
+  crouch: number; bend: Triple; reach: Triple; move: Triple; jaw: number;
+  /** Hombros (eje y ángulo, izquierdo y derecho), codos y muñecas. */
+  stand: number; hind: number[]; joints: number[]; arm: number[]; fore: [number, number]; wrist: [number, number];
+  /** 20 puntos de la cola y 12 del hilo, en el mundo. */
+  tail: Triple[]; cord?: Triple[];
+  /** Esferas que dan sombra sobre las letras. */
+  blobs: Float32Array;
   /** Balanceo de la placa (lado, adelante). */
   tag: [number, number];
   /** Cuánto asoma la lengua, 0 a 1. */
   tongue: number;
-  mouse?: Toy; fish?: Toy & { eaten: number };
+  mouse?: Toy; fish?: Toy & { eaten: number }; chunk?: Toy;
 }
 type Triple = [number, number, number];
 /** Objeto suelto: dónde está, giro (vertical, de lado), escala y aplaste. */
-export interface Toy { at: Triple; turn: number; roll: number; size: number; squash: number }
+export interface Toy { at: Triple; turn: number; roll: number; size: number; squash: number; lean?: number }
+/** Letras ya convertidas a unidades de la escena. */
+/** `under`: tiene otra fila encima, que le tapa la luz. `near`: le llega la sombra de Negra y se redibuja con ella. */
+export interface Sign { letters: (Letter & { back: number; under: boolean; near: boolean })[]; rows: [number, number, number][]; depth: [number, number] }
+type View = [number, number, number, number];
 interface Program { p: WebGLProgram; at: Record<string, WebGLUniformLocation | null> }
 
 async function mesh() {
@@ -54,14 +65,16 @@ for (const s of [-1, 1]) {
 }
 
 /** Matriz por columnas: escala con aplaste, giro de lado y giro vertical. */
-function place({ at, turn, roll, size, squash }: Toy) {
+function place({ at, turn, roll, size, squash, lean = 0 }: Toy) {
   const c = Math.cos(turn), s = Math.sin(turn), a = Math.cos(roll), b = Math.sin(roll), w = size * (1 + squash * 0.35), h = size * (1 - squash * 0.5);
-  return [a * c * w, b * w, -a * s * w, 0, -b * c * h, a * h, b * s * h, 0, s * w, 0, c * w, 0, ...at, 1];
+  const x = [a * c, b, -a * s], y = [-b * c, a, b * s], z = [s, 0, c], p = Math.cos(lean), q = Math.sin(lean);
+  const yy = y.map((v, i) => (v * p + z[i] * q) * h), zz = z.map((v, i) => (v * p - y[i] * q) * w);
+  return [x[0] * w, x[1] * w, x[2] * w, 0, ...yy, 0, ...zz, 0, ...at, 1];
 }
 const still = (at: Triple, turn = 0, roll = 0, size = 1): Toy => ({ at, turn, roll, size, squash: 0 });
 
 export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAssets, name: string) {
-  const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
+  const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
   if (!gl) throw new Error("WebGL2 no disponible");
   const program = (vs: string, fs: string): Program => {
     const p = gl.createProgram();
@@ -76,7 +89,8 @@ export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAsse
     for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const { name } = gl.getActiveUniform(p, i)!; at[name] = gl.getUniformLocation(p, name); }
     return { p, at };
   };
-  const cat = program(G.catVert, G.catFrag), tail = program(G.tailVert, G.tailFrag), whisker = program(G.whiskerVert, G.whiskerFrag), prop = program(G.propVert, G.propFrag);
+  const cat = program(G.catVert, G.catFrag), tail = program(G.tailVert, G.tailFrag), whisker = program(G.whiskerVert, G.whiskerFrag), prop = program(G.propVert, G.propFrag),
+    letter = program(G.letterVert, G.letterFrag), shadow = program(G.letterVert, G.shadowFrag), ground = program(G.floorVert, G.floorFrag), cord = program(G.cordVert, G.cordFrag);
   const buffer = (data: AllowSharedBufferSource, target: number = gl.ARRAY_BUFFER) => { gl.bindBuffer(target, gl.createBuffer()); gl.bufferData(target, data, gl.STATIC_DRAW); };
   const attr = (i: number, n: number, type: number, norm: boolean, stride = 0, off = 0, div = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, type, norm, stride, off); gl.vertexAttribDivisor(i, div); };
   const vao = (fill: () => void) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); fill(); gl.bindVertexArray(null); return v; };
@@ -113,7 +127,15 @@ export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAsse
     buffer(data); attr(0, 3, gl.FLOAT, false, 40, 0); attr(1, 3, gl.FLOAT, false, 40, 12); attr(2, 3, gl.FLOAT, false, 40, 24); attr(3, 1, gl.FLOAT, false, 40, 36);
     buffer(index, gl.ELEMENT_ARRAY_BUFFER);
   }) });
-  const things = { collar: solid(P.collar()), tag: solid(P.tag()), tongue: solid(P.tongue()), mouse: solid(P.mouse()), fish: solid(P.fish()) };
+  const quad = vao(() => { buffer(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])); attr(0, 2, gl.FLOAT, false); });
+  const cordVao = vao(() => { const strip: number[] = []; for (let i = 0; i <= 60; i++) strip.push(-1, i / 60, 1, i / 60); buffer(new Float32Array(strip)); attr(0, 2, gl.FLOAT, false); });
+  const glyphs = new Map<string, { count: number; vao: WebGLVertexArrayObject }>();
+  const glyph = (ch: string) => {
+    let g = glyphs.get(ch);
+    if (!g) { const { data, index } = extrude(ch); g = { count: index.length, vao: vao(() => { buffer(data); attr(0, 4, gl.FLOAT, false, 32, 0); attr(1, 4, gl.FLOAT, false, 32, 16); buffer(index, gl.ELEMENT_ARRAY_BUFFER); }) }; glyphs.set(ch, g); }
+    return g;
+  };
+  const things = { chunk: solid(P.chunk()), tag: solid(P.tag()), tongue: solid(P.tongue()), mouse: solid(P.mouse()), fish: solid(P.fish()) };
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
   [map, skin, P.tagPicture(name)].forEach((img, i) => {
     gl.activeTexture(gl.TEXTURE0 + [0, 1, 3][i]); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -124,6 +146,7 @@ export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAsse
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, gl.createTexture());
   gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8, 32, 32, 32, 0, gl.RED, gl.UNSIGNED_BYTE, grain);
   gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.useProgram(letter.p); gl.uniform1i(letter.at.uNoise, 2);
   gl.useProgram(prop.p); gl.uniform1i(prop.at.uNoise, 2); gl.uniform1i(prop.at.uTag, 3);
   gl.useProgram(tail.p); gl.uniform1i(tail.at.uNoise, 2);
   gl.useProgram(cat.p); gl.uniform1i(cat.at.uNoise, 2); gl.uniform1i(cat.at.uMap, 0); gl.uniform1i(cat.at.uSkin, 1);
@@ -136,29 +159,49 @@ export function createCat(canvas: HTMLCanvasElement, { bin, map, skin }: CatAsse
     gl.bindVertexArray(thing.vao); gl.drawElementsInstanced(gl.TRIANGLES, thing.count, gl.UNSIGNED_SHORT, 0, shells);
   };
 
+  const signs = ({ p, at }: Program, sign: Sign, letters: Sign['letters']) => {
+    gl.useProgram(p);
+    for (const { ch, x, base, size, back, under } of letters) {
+      const g = glyph(ch);
+      gl.uniform3f(at.uPlace, x, base, size); gl.uniform2f(at.uDepth, sign.depth[0], back); if (at.uUnder) gl.uniform1f(at.uUnder, under ? 1 : 0);
+      gl.bindVertexArray(g.vao); gl.drawElements(gl.TRIANGLES, g.count, gl.UNSIGNED_SHORT, 0);
+    }
+  };
+
   return {
-    gl,
+    /** El nombre completo y su sombra en el suelo, sin la gata: se dibuja una vez por tamaño y se copia a otro lienzo. */
+    scenery(sign: Sign, view: View, sky: Triple, glow: Triple) {
+      gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      for (const { p, at } of [ground, letter]) { gl.useProgram(p); gl.uniform4fv(at.uView, view); gl.uniform2f(at.uEye, view[0], view[1]); if (at.uSky) gl.uniform3fv(at.uSky, sky); if (at.uGlow) gl.uniform3fv(at.uGlow, glow); }
+      gl.useProgram(ground.p); gl.uniform2fv(ground.at.uDepth, sign.depth); gl.depthMask(false); gl.bindVertexArray(quad);
+      for (const row of sign.rows) { gl.uniform4f(ground.at.uRow, ...row, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      gl.depthMask(true);
+      signs(letter, sign, sign.letters);
+    },
     resize(w: number, h: number) { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } },
-    draw(s: CatFrame) {
+    draw(s: CatFrame, sign?: Sign) {
       gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const { shells } = s;
-      for (const { p, at } of [cat, tail, whisker, prop]) {
+      for (const { p, at } of [shadow, cord, cat, tail, whisker, prop]) {
         gl.useProgram(p);
-        gl.uniform3fv(at.uHead, s.head); gl.uniform2fv(at.uEars, s.ears); gl.uniform1f(at.uBreath, s.breath); gl.uniform1f(at.uBody, s.body); gl.uniform4fv(at.uView, s.view);
-        gl.uniform1f(at.uCrouch, s.crouch); gl.uniform3fv(at.uPawL, s.paws[0]); gl.uniform3fv(at.uPawR, s.paws[1]); gl.uniform3fv(at.uMove, s.move);
+        gl.uniform3fv(at.uHead, s.head); gl.uniform2fv(at.uEars, s.ears); gl.uniform1f(at.uBreath, s.breath); gl.uniform1f(at.uBody, s.body); gl.uniform4fv(at.uView, s.view); gl.uniform2fv(at.uEye, s.eye);
+        gl.uniform1f(at.uCrouch, s.crouch); gl.uniform3fv(at.uBend, s.bend); gl.uniform3fv(at.uReach, s.reach); gl.uniform3fv(at.uMove, s.move); gl.uniform1f(at.uJaw, s.jaw);
+        gl.uniform4fv(at['uArm[0]'], s.arm); gl.uniform3fv(at['uJoint[0]'], s.joints); gl.uniform1f(at.uStand, s.stand); gl.uniform3fv(at['uHind[0]'], s.hind); gl.uniform2fv(at.uFore, s.fore); gl.uniform2fv(at.uWrist, s.wrist);
         if (at.uShells) gl.uniform1f(at.uShells, shells - 1);
         if (at.uSky) { gl.uniform3fv(at.uSky, s.sky); gl.uniform3fv(at.uGlow, s.glow); }
       }
-      show(things.collar, still([0, 0, 0]), { attach: 1, gloss: 0.12 });
+      if (sign) { gl.useProgram(shadow.p); gl.uniform4fv(shadow.at['uBlobs[0]'], s.blobs); signs(shadow, sign, sign.letters.filter((l) => l.near)); }
+      if (s.cord) { gl.useProgram(cord.p); gl.uniform3fv(cord.at['uCord[0]'], s.cord.flat()); gl.bindVertexArray(cordVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 122); }
       if (s.mouse) show(things.mouse, s.mouse, { kind: 2, shells: 9, pile: 0.022, gloss: 0.1 });
       if (s.fish) show(things.fish, s.fish, { kind: 3, gloss: 0.55, eaten: s.fish.eaten });
       const tailShells = Math.round(shells * 1.5);
-      gl.useProgram(tail.p); gl.uniform1f(tail.at.uShells, tailShells - 1); gl.uniform4fv(tail.at.uTail, s.tail);
+      gl.useProgram(tail.p); gl.uniform1f(tail.at.uShells, tailShells - 1); gl.uniform3fv(tail.at['uTail[0]'], s.tail.flat());
       gl.bindVertexArray(tailVao); gl.drawElementsInstanced(gl.TRIANGLES, RINGS * SIDES * 6, gl.UNSIGNED_SHORT, 0, tailShells);
-      gl.useProgram(cat.p); gl.uniform2fv(cat.at.uGaze, s.gaze); gl.uniform2fv(cat.at.uLids, s.lids); gl.uniform1f(cat.at.uPupil, s.pupil);
+      gl.useProgram(cat.p); gl.uniform1f(cat.at.uJaw, s.jaw); gl.uniform1f(cat.at.uCrouch, s.crouch); gl.uniform2fv(cat.at.uGaze, s.gaze); gl.uniform2fv(cat.at.uLids, s.lids); gl.uniform1f(cat.at.uPupil, s.pupil);
       gl.bindVertexArray(catVao); gl.drawElementsInstanced(gl.TRIANGLES, indices, gl.UNSIGNED_SHORT, 0, shells);
-      if (s.tongue > 0.02) show(things.tongue, still([0, -0.055, 0.525], 0, 0, s.tongue), { attach: 2, hold: [0, 0.46, 0.40, 1], gloss: 0.5 });
-      show(things.tag, still([-Math.sin(s.tag[0]) * -0.15, -Math.cos(s.tag[0]) * 0.15, s.tag[1] * 0.12], 0, s.tag[0]), { kind: 1, attach: 2, hold: P.TAG_HOLD, gloss: 0.5 });
+      if (s.tongue > 0.02) show(things.tongue, still([0, -0.062 - s.jaw * 0.05, 0.520], 0, 0, s.tongue), { attach: 2, hold: [0, 0.46, 0.40, 1], gloss: 0.5 });
+      if (s.chunk) show(things.chunk, s.chunk, { gloss: 0.6 });
+      show(things.tag, still([-Math.sin(s.tag[0]) * -0.135, -Math.cos(s.tag[0]) * 0.135, s.tag[1] * 0.12 - Math.max(0, s.reach[2]) * 0.8], 0, s.tag[0]), { kind: 1, attach: 2, hold: P.TAG_HOLD, gloss: 0.5 });
       gl.useProgram(whisker.p); gl.uniform1f(whisker.at.uPixel, Math.max((s.view[3] * 2 / canvas.height) * 0.75, 0.0024)); gl.uniform1f(whisker.at.uTwitch, s.twitch);
       gl.depthMask(false); gl.bindVertexArray(whiskerVao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 30, HAIRS.length / 10); gl.depthMask(true);
     },

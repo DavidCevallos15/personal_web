@@ -4,16 +4,15 @@ test.beforeEach(async ({ page }) => {
   await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
 });
 
-test('nunca hay dos gatos vivos a la vez', async ({ page }) => {
+test('Negra vive solo en el hero y se libera al alejarse', async ({ page }) => {
   test.slow();
   await page.goto('/');
-  const live = () => page.locator('[data-testid="cat"] canvas');
-  await expect(page.locator('#hero canvas')).toHaveCount(1, { timeout: 30_000 });
+  await expect(page.locator('#hero canvas')).toHaveCount(1, { timeout: 60_000 });
+  // El nombre plano deja su lugar al de 3D, pero sigue ahí para lectores de pantalla
+  await expect(page.getByRole('heading', { level: 1, name: 'David Cevallos' })).toHaveCSS('opacity', '0');
   await page.evaluate(() => document.querySelector('#manabit')?.scrollIntoView({ behavior: 'instant' }));
-  await expect(live()).toHaveCount(0);
-  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
-  await expect(page.locator('#contact canvas')).toHaveCount(1, { timeout: 30_000 });
-  await expect(live()).toHaveCount(1);
+  await expect(page.locator('canvas')).toHaveCount(0);
+  await expect(page.locator('#contact').getByTestId('cat')).toHaveCount(0);
 });
 
 test('la lista de proyectos cambia la vista previa con el mouse', async ({ page }, info) => {

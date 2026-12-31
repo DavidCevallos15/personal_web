@@ -3,7 +3,7 @@ import { Fish, Moon, Rat, RotateCw, Sparkles, type LucideIcon } from 'lucide-rea
 import { Cat } from '@/components/Cat';
 import { profile } from '@/data/profile';
 import type { Act } from '@/lib/cat/cat';
-import { seatOn } from '@/lib/seat';
+import { lettersOf, seatOn } from '@/lib/seat';
 import { cn } from '@/lib/utils';
 
 const ASKS: { act: Act; label: string; hint: string; Icon: LucideIcon }[] = [
@@ -30,13 +30,15 @@ export function Hero() {
     return stacked ? seatOn(host.current, first.current, [1, 4], 72, width * 1.35) : seatOn(host.current, last.current, [1, 3], 16, 900);
   }, []);
 
+  const letters = useCallback(() => [...lettersOf(host.current, first.current), ...lettersOf(host.current, last.current)], []);
+
   return (
     <section ref={host} id="hero" aria-label="Presentación" className="relative isolate h-svh max-h-[1300px] min-h-[600px] overflow-clip bg-[radial-gradient(52%_62%_at_60%_40%,#7c88ee_0%,#5662d4_45%,#3d48b2_100%)]">
-      <h1 className="titular absolute inset-x-gutter bottom-[7.5rem] z-[1] whitespace-nowrap max-lg:portrait:block landscape:bottom-[calc(var(--spacing-gutter)*0.55)] landscape:flex landscape:justify-between landscape:text-[14.9vw] landscape:leading-[1.1]" aria-label={profile.name}>
+      <h1 className={cn('titular absolute inset-x-gutter bottom-[7.5rem] z-[1] whitespace-nowrap max-lg:portrait:block landscape:bottom-[calc(var(--spacing-gutter)*0.55)] landscape:flex landscape:justify-between landscape:text-[14.9vw] landscape:leading-[1.1] transition-opacity duration-500', ask && 'opacity-0')} aria-label={profile.name}>
         <span ref={first} aria-hidden="true" className="tejido block portrait:text-[min(41vw,23svh)] portrait:leading-[1.02]">David</span>
-        <span ref={last} aria-hidden="true" className="tejido block portrait:text-[min(24.2vw,13.6svh)] portrait:leading-[1.02]">Cevallos</span>
+        <span ref={last} aria-hidden="true" className="tejido block portrait:-mt-[min(2.9vw,1.65svh)] portrait:text-[min(24.2vw,13.6svh)] portrait:leading-[1.02]">Cevallos</span>
       </h1>
-      <Cat host={host} seat={seat} fond={fond} onLive={onLive} onAct={setDoing} />
+      <Cat host={host} seat={seat} letters={letters} fond={fond} onLive={onLive} onAct={setDoing} />
       {ask && (
         <div role="group" aria-label="Juega con Negra" className="absolute right-[max(0.75rem,env(safe-area-inset-right))] top-[4.75rem] z-20 grid gap-1.5 [@media(max-height:699px)_and_(orientation:portrait)]:top-[4.25rem] [@media(max-height:699px)_and_(orientation:portrait)]:gap-1 landscape:right-gutter landscape:top-[min(22%,7.5rem)]">
           {ASKS.map(({ act, label, hint, Icon }) => (

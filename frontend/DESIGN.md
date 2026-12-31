@@ -4,7 +4,7 @@ Reference: Figma (ritmo por bloques de color, escala de espaciado, radios), Nike
 
 ## 1. Visual Theme & Atmosphere
 
-Una secuencia de campos de color a sangre, uno por sección, con titulares gigantes. La protagonista es Negra, la gata de David: un modelo 3D con pelaje, collar rojo y placa dorada en forma de pescado, que se sienta sobre su nombre y come, juega, se lame, gira o duerme cuando se lo piden. La firma local es el tejido de paja toquilla dentro de las letras grandes. Un solo tema, sin modo claro/oscuro.
+Una secuencia de campos de color a sangre, uno por sección, con titulares gigantes. La protagonista es Negra, la gata de David, y solo aparece en el hero: un modelo 3D con pelaje, esqueleto, collar rojo y placa de pescado, posada sobre su nombre. El nombre son letras macizas de Anton tejidas en paja toquilla, en la misma escena y con la misma luz, así que ella les da sombra y la cola cae por su cara. Un solo tema, sin modo claro/oscuro.
 
 ## 2. Color Palette & Roles
 
@@ -23,7 +23,7 @@ Cada caso de portada trae su propio campo, texto y botón en `src/data/cases.ts`
 
 | Rol | Fuente | Tamaño |
 |---|---|---|
-| Nombre y HABLEMOS | Anton, tejido | 15 a 41vw |
+| Nombre (3D) y HABLEMOS | Anton, tejido | 15 a 41vw |
 | Frase | Anton, tejido | 12,4vw (17vw en móvil) |
 | Título de sección | Anton | clamp(3rem, 9vw, 8.5rem) |
 | Título de proyecto | Anton | clamp(1.6rem, 3vw, 2.6rem) |
@@ -47,6 +47,10 @@ Espaciado 4, 8, 12, 16, 24, 32, 48, 96. Margen lateral `gutter` (20 a 64px) y ve
 ## 6. Depth & Elevation
 
 La profundidad la dan la gata y las tarjetas que se hunden en 3D. Sombra solo bajo las capturas de los casos y el aviso de cookies.
+
+### Movimiento de Negra
+
+Los actos (`lib/cat/acts.ts`) solo piden una postura: dónde va la boca, qué pata se levanta, cuánto se agacha. `cat.ts` llega con resortes, clava las patas al suelo y da pasos cuando el cuerpo se aleja; `rig.ts` dobla codos y cuello; `chain.ts` da peso a la cola y al hilo. Orden natural: ojos, cabeza, hombros, cadera. Nunca girar el cuerpo sin pasos.
 
 ## 7. Do's and Don'ts
 

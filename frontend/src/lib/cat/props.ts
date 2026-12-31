@@ -2,10 +2,6 @@
 type V3 = [number, number, number];
 export interface PropMesh { data: Float32Array; index: Uint16Array }
 
-/** Contorno del cuello medido en la malla: radio, largo del pelo y cuánto sigue a la cabeza (de la garganta a la nuca). */
-const NECK_RING: V3[] = [[0.259, 0.096, 0.247], [0.26, 0.095, 0.251], [0.262, 0.095, 0.261], [0.265, 0.095, 0.277], [0.272, 0.094, 0.297], [0.286, 0.094, 0.324], [0.302, 0.092, 0.361], [0.316, 0.088, 0.409], [0.326, 0.08, 0.467], [0.329, 0.071, 0.536], [0.331, 0.066, 0.613], [0.33, 0.067, 0.68], [0.328, 0.069, 0.746], [0.324, 0.068, 0.8], [0.32, 0.064, 0.847], [0.315, 0.054, 0.878], [0.311, 0.044, 0.908], [0.308, 0.042, 0.925], [0.308, 0.042, 0.94], [0.307, 0.041, 0.948], [0.308, 0.041, 0.949]];
-const CENTER: V3 = [0.0, 0.3225, 0.485], FORWARD: V3 = [0.0, -0.5657, 0.8246], AXIS: V3 = [-0.0, 0.8246, 0.5657];
-
 const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
@@ -41,23 +37,12 @@ class Builder {
   done(): PropMesh { return { data: new Float32Array(this.rows), index: new Uint16Array(this.faces) }; }
 }
 
-function ring(angle: number): V3 {
-  const a = (Math.abs(((angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI) / Math.PI) * 20, i = Math.min(19, Math.floor(a)), f = a - i;
-  return [0, 1, 2].map((k) => NECK_RING[i][k] * (1 - f) + NECK_RING[i + 1][k] * f) as V3;
-}
-/** Donde cuelga la placa, delante de la garganta. */
-export const TAG_HOLD: [number, number, number, number] = [0, 0.140, 0.795, 0.09];
-
-export const collar = () => new Builder().grid(64, 8, (u, v) => {
-  const a = u * Math.PI * 2, [r, fur] = ring(a), b = v * Math.PI * 2, front = 0.5 + 0.5 * Math.cos(a);
-  const out = r * 1.012 + fur * (0.18 + 0.42 * front) + Math.cos(b) * 0.016, up = Math.sin(b) * 0.040;
-  const x = Math.sin(a) * out, f = Math.cos(a) * out;
-  return [CENTER[0] + x, CENTER[1] + FORWARD[1] * f + AXIS[1] * up, CENTER[2] + FORWARD[2] * f + AXIS[2] * up];
-}, [0.34, 0.012, 0.012], (u) => ring(u * Math.PI * 2)[2]).done();
+/** Donde cuelga la placa: el frente del collar. */
+export const TAG_HOLD: [number, number, number, number] = [0, 0.128, 0.785, 0.09];
 
 /** Placa: un rectángulo con la silueta en la textura, algo abombado para que el brillo se mueva. */
 export const tag = () => new Builder().grid(12, 8, (u, v) => { const x = u - 0.5, y = v - 0.5; return [x * 0.46, y * 0.23, 0.030 - (x * x + y * y) * 0.09]; }, [1, 1, 1])
-  .tube((t) => [Math.cos(t * Math.PI * 2) * 0.026, 0.120 + Math.sin(t * Math.PI * 2) * 0.030, 0.012], () => 0.007, [0.75, 0.52, 0.16], 18, 6).done();
+  .tube((t) => [Math.cos(t * Math.PI * 2) * 0.022, 0.118 + Math.sin(t * Math.PI * 2) * 0.030, 0.012], () => 0.0065, [0.75, 0.52, 0.16], 18, 6).done();
 
 const GRAY: V3 = [0.105, 0.100, 0.110], PINK: V3 = [0.72, 0.26, 0.27];
 /** Ratón de fieltro mirando a +x. */
@@ -88,6 +73,8 @@ export const fish = () => {
   for (let i = 0; i < 6; i++) { const x = -0.130 + i * 0.042, h = 0.030 + 0.026 * Math.sin(((i + 1) / 7) * Math.PI); b.tube((t) => [x - Math.abs(t - 0.5) * 0.045, (t - 0.5) * 2 * h, 0], () => 0.0055, BONE, 8, 6, 0.3); }
   return b.done();
 };
+/** Bocado: piel plateada por fuera y carne rosada por dentro. */
+export const chunk = () => new Builder().ball([0, 0, 0], [0.050, 0.030, 0.026], [0.62, 0.27, 0.22]).ball([0.004, 0.010, 0.003], [0.047, 0.024, 0.027], [0.30, 0.42, 0.50]).done();
 /** Lengua: cuelga del punto donde se sostiene. */
 export const tongue = () => new Builder().grid(12, 12, (u, v) => {
   const a = v * Math.PI * 2, w = Math.sin(Math.PI * Math.min(1, 0.12 + u * 0.88)) ** 0.5;
